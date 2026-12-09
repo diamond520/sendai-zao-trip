@@ -1,0 +1,953 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{color-scheme:light}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>仙台藏王滑雪行</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
+<style>
+/* Layout: single column, max 640px, sticker-style flat cards on washi paper */
+:root{
+  --washi:#FFFCF6;
+  --paper:#FFFFFF;
+  --cream:#FDF3E3;
+  --ink:#3E3A39;
+  --ink-soft:#7D7472;
+  --coral:#F2A497;
+  --yamabuki:#F6D27A;
+  --mizu:#A8D3E6;
+  --wakatake:#B9DAA5;
+  --font:"Huninn","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --r-lg:26px; --r-md:18px; --r-sm:12px;
+  --bd:3px solid var(--ink);
+  --pop:4px 4px 0 var(--ink);
+  --pop-sm:3px 3px 0 var(--ink);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--washi); color:var(--ink);
+  font-family:var(--font); font-size:16px; line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:40;background:var(--washi)}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+.wrap{
+  max-width:640px;margin:0 auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+}
+a{color:inherit}
+h1,h2,h3{margin:0;text-wrap:balance;line-height:1.35}
+ul{margin:0;padding:0;list-style:none}
+button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer}
+
+/* ---------- nav ---------- */
+.topbar{
+  position:sticky;top:env(safe-area-inset-top,0px);z-index:30;
+  background:var(--washi);border-bottom:var(--bd);
+}
+.topbar .wrap{display:flex;align-items:center;gap:10px;padding-block:9px}
+.brand{display:flex;align-items:center;gap:7px;flex:0 0 auto;font-weight:700;letter-spacing:.02em}
+.brand svg{width:26px;height:26px;flex:0 0 auto}
+.brand span{font-size:15px;white-space:nowrap}
+.navlinks{display:flex;gap:6px;overflow-x:auto;flex:1 1 auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.navlinks::-webkit-scrollbar{display:none}
+.navlinks a{
+  flex:0 0 auto;text-decoration:none;font-size:13px;padding:4px 11px;
+  border:2px solid var(--ink);border-radius:999px;background:var(--paper);
+}
+.navlinks a:hover{background:var(--yamabuki)}
+.motion-btn{
+  flex:0 0 auto;display:grid;place-items:center;width:34px;height:34px;
+  border:2px solid var(--ink);border-radius:999px;background:var(--paper);padding:0;
+}
+.motion-btn svg{width:17px;height:17px}
+.motion-btn[aria-pressed="true"]{background:var(--mizu)}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px;border-radius:6px}
+
+/* ---------- sections ---------- */
+section{padding-block:34px;scroll-margin-top:calc(60px + env(safe-area-inset-top,0px))}
+.sec-head{display:flex;align-items:center;gap:9px;margin-bottom:16px}
+.sec-head h2{font-size:21px}
+.sec-head .dot{width:14px;height:14px;border-radius:999px;border:2.5px solid var(--ink);flex:0 0 auto}
+.sec-head .sub{font-size:13px;color:var(--ink-soft);margin-left:auto;white-space:nowrap}
+
+/* ---------- hero ---------- */
+.hero{padding-top:22px;padding-bottom:10px}
+.hero-art{
+  background:var(--mizu);border:var(--bd);border-radius:var(--r-lg);
+  box-shadow:var(--pop);overflow:hidden;
+}
+.hero-art svg{display:block;width:100%;height:auto;max-width:100%}
+.hero h1{font-size:clamp(28px,8.5vw,40px);margin-top:20px;letter-spacing:.01em}
+.hero .dates{font-size:15px;color:var(--ink-soft);margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.chip{
+  font-size:12.5px;padding:3px 11px;border:2px solid var(--ink);
+  border-radius:999px;background:var(--paper);
+}
+.chip.c1{background:var(--coral)} .chip.c2{background:var(--yamabuki)}
+.chip.c3{background:var(--mizu)} .chip.c4{background:var(--wakatake)}
+.countdown{
+  margin-top:18px;background:var(--yamabuki);border:var(--bd);border-radius:var(--r-md);
+  box-shadow:var(--pop);padding:14px 18px;display:flex;align-items:center;gap:14px;
+}
+.countdown .num{font-size:44px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.countdown .lbl{font-size:14px;line-height:1.5}
+.countdown .snow{margin-left:auto;width:40px;height:40px;flex:0 0 auto}
+
+/* ---------- flight ---------- */
+.flights{display:grid;gap:14px}
+.flight{
+  background:var(--paper);border:var(--bd);border-radius:var(--r-md);
+  box-shadow:var(--pop);padding:16px;
+}
+.flight .top{display:flex;align-items:center;gap:9px;margin-bottom:12px}
+.flight .way{
+  font-size:12.5px;padding:2px 11px;border:2px solid var(--ink);border-radius:999px;
+}
+.flight .way.go{background:var(--coral)} .flight .way.back{background:var(--mizu)}
+.flight .when{font-size:13px;color:var(--ink-soft);margin-left:auto}
+.route{display:flex;align-items:center;gap:10px}
+.route .port{flex:1 1 0;min-width:0}
+.route .port .t{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2}
+.route .port .n{font-size:13px;color:var(--ink-soft)}
+.route .port.r{text-align:right}
+.route .mid{flex:0 0 auto;display:grid;place-items:center;width:46px}
+.route .mid svg{width:30px;height:30px}
+.route .mid .dashline{display:block;width:100%;border-top:3px dotted var(--ink);margin-top:3px}
+.flight .note{
+  margin-top:12px;font-size:13px;background:var(--cream);border:2px dashed var(--ink);
+  border-radius:var(--r-sm);padding:8px 11px;
+}
+.tbd{
+  display:inline-block;font-size:12px;padding:1px 8px;border:2px solid var(--ink);
+  border-radius:999px;background:var(--cream);
+}
+
+/* ---------- day switcher ---------- */
+.daybar{display:flex;gap:8px;overflow-x:auto;padding-block:4px 10px;scrollbar-width:none;margin-inline:-2px}
+.daybar::-webkit-scrollbar{display:none}
+.daypill{
+  flex:0 0 auto;border:var(--bd);border-radius:16px;background:var(--paper);
+  padding:7px 12px;text-align:center;line-height:1.25;box-shadow:var(--pop-sm);
+  transition:transform .18s ease,background .18s ease;
+}
+.daypill .d{font-size:11px;color:var(--ink-soft)}
+.daypill .n{font-size:15px;font-weight:700}
+.daypill[aria-selected="true"]{background:var(--coral);transform:translate(-1px,-2px)}
+.daypill[aria-selected="true"] .d{color:var(--ink)}
+
+/* ---------- day card ---------- */
+.daycard{
+  border:var(--bd);border-radius:var(--r-lg);background:var(--paper);
+  box-shadow:var(--pop);overflow:hidden;
+}
+.dayhead{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:var(--bd)}
+.dayhead.t-coral{background:var(--coral)} .dayhead.t-mizu{background:var(--mizu)}
+.dayhead.t-waka{background:var(--wakatake)} .dayhead.t-yama{background:var(--yamabuki)}
+.dayhead .txt{min-width:0}
+.dayhead .big{font-size:19px;font-weight:700}
+.dayhead .small{font-size:13px}
+.dayhead .scene{width:70px;height:52px;margin-left:auto;flex:0 0 auto}
+.stay-tag{
+  display:inline-flex;align-items:center;gap:4px;font-size:12px;margin-top:2px;
+  padding:1px 9px;border:2px solid var(--ink);border-radius:999px;background:var(--washi);
+}
+.stay-tag svg{width:12px;height:12px}
+
+/* ---------- timeline ---------- */
+.tl{padding:16px 16px 20px;position:relative}
+.tl::before{
+  content:"";position:absolute;left:26px;top:22px;bottom:26px;
+  border-left:3px dashed var(--ink);opacity:.42;
+}
+.ev{position:relative;padding-left:34px;padding-bottom:18px}
+.ev:last-child{padding-bottom:0}
+.ev .bead{
+  position:absolute;left:0;top:4px;width:19px;height:19px;border-radius:999px;
+  border:3px solid var(--ink);background:var(--paper);
+}
+.ev.must .bead{background:var(--coral)}
+.ev .time{
+  font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;
+  background:var(--cream);border:2px solid var(--ink);border-radius:999px;
+  padding:0 9px;display:inline-block;
+}
+.ev .ttl{font-size:16.5px;font-weight:700;margin-top:5px}
+.ev .det{font-size:13.5px;color:var(--ink-soft);margin-top:1px}
+.ev .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px;align-items:center}
+.tag{
+  display:inline-flex;align-items:center;gap:4px;font-size:12px;line-height:1.6;
+  padding:1px 9px;border:2px solid var(--ink);border-radius:999px;
+}
+.tag svg{width:13px;height:13px}
+.tag.coral{background:var(--coral)} .tag.mizu{background:var(--mizu)}
+.tag.waka{background:var(--wakatake)} .tag.yama{background:var(--yamabuki)}
+.badge-must{
+  display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;
+  padding:1px 9px;border:2px solid var(--ink);border-radius:999px;background:var(--coral);
+}
+.badge-must svg{width:12px;height:12px}
+.badge-book{
+  display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;
+  padding:1px 9px;border:2px solid var(--ink);border-radius:999px;background:var(--yamabuki);
+}
+.warn{
+  margin-top:8px;font-size:12.5px;line-height:1.6;background:var(--cream);
+  border:2px dashed var(--ink);border-radius:var(--r-sm);padding:7px 10px;
+  display:flex;gap:7px;align-items:flex-start;
+}
+.warn svg{width:15px;height:15px;flex:0 0 auto;margin-top:3px}
+
+/* ---------- todo ---------- */
+.progress{
+  display:flex;align-items:center;gap:10px;margin-bottom:14px;
+  background:var(--paper);border:var(--bd);border-radius:999px;padding:7px 14px;box-shadow:var(--pop-sm);
+}
+.progress .bar{flex:1 1 auto;height:12px;border:2px solid var(--ink);border-radius:999px;background:var(--washi);overflow:hidden;min-width:0}
+.progress .fill{height:100%;background:var(--wakatake);width:0;transition:width .35s ease}
+.progress .cnt{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.todogroup{
+  background:var(--paper);border:var(--bd);border-radius:var(--r-md);
+  box-shadow:var(--pop);padding:14px 16px;margin-bottom:14px;
+}
+.todogroup h3{font-size:16px;display:flex;align-items:center;gap:7px;margin-bottom:10px}
+.todogroup h3 .pin{width:20px;height:20px;border-radius:6px;border:2.5px solid var(--ink)}
+.todogroup h3 .pin.a{background:var(--coral)} .todogroup h3 .pin.b{background:var(--mizu)}
+.todo{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-top:2px dotted rgba(62,58,57,.28)}
+.todo:first-of-type{border-top:0}
+.todo input{position:absolute;opacity:0;width:0;height:0}
+.todo .box{
+  flex:0 0 auto;width:23px;height:23px;border:2.5px solid var(--ink);border-radius:7px;
+  background:var(--washi);display:grid;place-items:center;margin-top:3px;
+  transition:background .18s ease,transform .18s ease;
+}
+.todo .box svg{width:14px;height:14px;opacity:0;transform:scale(.4);transition:opacity .18s ease,transform .22s cubic-bezier(.34,1.56,.64,1)}
+.todo input:checked + .box{background:var(--wakatake)}
+.todo input:checked + .box svg{opacity:1;transform:scale(1)}
+.todo input:focus-visible + .box{outline:3px solid var(--coral);outline-offset:2px}
+.todo .lab{font-size:14.5px;line-height:1.6;cursor:pointer;min-width:0}
+.todo .lab small{display:block;font-size:12.5px;color:var(--ink-soft)}
+.todo input:checked ~ .lab{text-decoration:line-through;color:var(--ink-soft)}
+
+/* ---------- eat ---------- */
+.eatgroup{
+  background:var(--paper);border:var(--bd);border-radius:var(--r-md);
+  box-shadow:var(--pop);padding:14px 16px;margin-bottom:14px;
+}
+.eatgroup h3{font-size:16px;display:flex;align-items:center;gap:7px}
+.eatgroup h3 .pin{width:20px;height:20px;border-radius:6px;border:2.5px solid var(--ink);flex:0 0 auto}
+.eatgroup h3 .pin.a{background:var(--coral)} .eatgroup h3 .pin.b{background:var(--mizu)}
+.eatgroup h3 .pin.c{background:var(--wakatake)} .eatgroup h3 .pin.d{background:var(--yamabuki)}
+.eatgroup .anote{font-size:12.5px;color:var(--ink-soft);margin-top:4px}
+.eatgroup .rows{margin-top:9px}
+.eat{padding:8px 0;border-top:2px dotted rgba(62,58,57,.28)}
+.eat:first-child{border-top:0}
+.eat .n{font-size:15px;font-weight:700;line-height:1.45}
+.eat .d{font-size:13px;color:var(--ink-soft);margin-top:1px;line-height:1.55}
+.eat .bs{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.bdg{font-size:11.5px;padding:0 8px;border:2px solid var(--ink);border-radius:999px;line-height:1.75;white-space:nowrap}
+.bdg.r{background:var(--coral)} .bdg.y{background:var(--yamabuki)}
+.bdg.m{background:var(--mizu)} .bdg.g{background:var(--wakatake)}
+
+/* ---------- stay ---------- */
+.stays{display:grid;gap:14px}
+.stay{
+  background:var(--paper);border:var(--bd);border-radius:var(--r-md);
+  box-shadow:var(--pop);padding:15px 16px;
+}
+.stay .hd{display:flex;align-items:center;gap:10px}
+.stay .hd svg{width:30px;height:30px;flex:0 0 auto}
+.stay .nm{font-size:16.5px;font-weight:700}
+.stay .nt{font-size:13px;color:var(--ink-soft)}
+.nights{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+.night{
+  font-size:12px;font-variant-numeric:tabular-nums;padding:1px 9px;
+  border:2px solid var(--ink);border-radius:999px;background:var(--cream);
+}
+.stay ul{margin-top:10px;display:grid;gap:5px}
+.stay li{font-size:13.5px;padding-left:16px;position:relative;line-height:1.6}
+.stay li::before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;border-radius:999px;background:var(--ink)}
+
+footer{padding-block:28px 40px;text-align:center;font-size:12.5px;color:var(--ink-soft)}
+footer .line{width:70px;height:3px;background:var(--ink);border-radius:999px;margin:0 auto 14px}
+
+/* ---------- motion ---------- */
+@keyframes sway{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(-1.4deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes glide{0%{transform:translateX(-6px)}100%{transform:translateX(6px)}}
+@keyframes fall{0%{transform:translateY(-10px);opacity:0}15%{opacity:1}100%{transform:translateY(190px);opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes popin{0%{transform:scale(.94) translateY(10px);opacity:0}60%{transform:scale(1.015) translateY(-2px);opacity:1}100%{transform:scale(1) translateY(0);opacity:1}}
+@keyframes slidein{0%{transform:translateX(-10px);opacity:0}100%{transform:translateX(0);opacity:1}}
+.an-sway{animation:sway 4.6s ease-in-out infinite;transform-origin:50% 90%}
+.an-bob{animation:bob 3.4s ease-in-out infinite}
+.an-glide{animation:glide 7s ease-in-out infinite alternate}
+.an-spin{animation:spin 26s linear infinite;transform-origin:345px 55px}
+.flake{animation:fall 7s linear infinite}
+.daycard.pop{animation:popin .42s cubic-bezier(.34,1.56,.64,1)}
+.daycard.pop .ev{animation:slidein .38s ease both}
+.daycard.pop .ev:nth-child(2){animation-delay:.04s}
+.daycard.pop .ev:nth-child(3){animation-delay:.08s}
+.daycard.pop .ev:nth-child(4){animation-delay:.12s}
+.daycard.pop .ev:nth-child(5){animation-delay:.16s}
+.daycard.pop .ev:nth-child(6){animation-delay:.2s}
+.daycard.pop .ev:nth-child(7){animation-delay:.24s}
+.daycard.pop .ev:nth-child(8){animation-delay:.28s}
+.daycard.pop .ev:nth-child(9){animation-delay:.32s}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+:root[data-motion="off"] *,
+:root[data-motion="off"] *::before,
+:root[data-motion="off"] *::after{animation:none!important;transition:none!important}
+
+@media (min-width:600px){
+  body{font-size:16.5px}
+  .flights{grid-template-columns:1fr 1fr}
+  .hero h1{font-size:40px}
+}
+</style>
+
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="juhyo" viewBox="0 0 60 80">
+    <path d="M30 7c10 0 16 10 12 18 10 2 12 14 4 19 6 7 2 19-8 19H22c-10 0-14-12-8-19-8-5-6-17 4-19C14 17 20 7 30 7Z" fill="#FFFFFF" stroke="#3E3A39" stroke-width="3.5" stroke-linejoin="round"/>
+    <ellipse cx="23" cy="36" rx="2.7" ry="3.3" fill="#3E3A39"/>
+    <ellipse cx="37" cy="36" rx="2.7" ry="3.3" fill="#3E3A39"/>
+    <path d="M26 46q4 4 8 0" fill="none" stroke="#3E3A39" stroke-width="2.6" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="pine" viewBox="0 0 40 62">
+    <path d="M20 5 32 27h-7l11 20H4l11-20H8Z" fill="#B9DAA5" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/>
+    <rect x="17" y="45" width="6" height="13" rx="2.5" fill="#3E3A39"/>
+  </symbol>
+  <symbol id="gondola" viewBox="0 0 48 52">
+    <path d="M24 2v12" stroke="#3E3A39" stroke-width="3" stroke-linecap="round"/>
+    <rect x="8" y="14" width="32" height="26" rx="8" fill="#F2A497" stroke="#3E3A39" stroke-width="3"/>
+    <rect x="14" y="21" width="20" height="10" rx="4" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2.5"/>
+    <path d="M14 40v5M34 40v5" stroke="#3E3A39" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="sc-city" viewBox="0 0 64 48">
+    <rect x="5" y="19" width="15" height="23" rx="4" fill="#A8D3E6" stroke="#3E3A39" stroke-width="3"/>
+    <rect x="25" y="11" width="14" height="31" rx="4" fill="#B9DAA5" stroke="#3E3A39" stroke-width="3"/>
+    <rect x="44" y="23" width="15" height="19" rx="4" fill="#F6D27A" stroke="#3E3A39" stroke-width="3"/>
+    <circle cx="32" cy="6" r="4.5" fill="#F2A497" stroke="#3E3A39" stroke-width="2.6"/>
+    <path d="M4 42h56" stroke="#3E3A39" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="sc-ski" viewBox="0 0 64 48">
+    <circle cx="51" cy="14" r="7.5" fill="#F6D27A" stroke="#3E3A39" stroke-width="2.6"/>
+    <path d="M6 40 26 10l20 30Z" fill="#A8D3E6" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M26 10l8 12q-4-4-8-1-4-3-8 1Z" fill="#FFFFFF" stroke="#3E3A39" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M3 40h58" stroke="#3E3A39" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="sc-onsen" viewBox="0 0 64 48">
+    <path d="M22 20q-5-5 0-10 5-5 0-9" fill="none" stroke="#3E3A39" stroke-width="3" stroke-linecap="round"/>
+    <path d="M32 20q-5-5 0-10 5-5 0-9" fill="none" stroke="#3E3A39" stroke-width="3" stroke-linecap="round"/>
+    <path d="M42 20q-5-5 0-10 5-5 0-9" fill="none" stroke="#3E3A39" stroke-width="3" stroke-linecap="round"/>
+    <path d="M12 27h40v8q0 8-8 8H20q-8 0-8-8Z" fill="#A8D3E6" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M6 27h52" stroke="#3E3A39" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="sc-sea" viewBox="0 0 64 48">
+    <path d="M15 31q5-18 17-18t17 18Z" fill="#B9DAA5" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M26 15V6M38 15V6M22 7h20M24 11h16" stroke="#F2A497" stroke-width="3" stroke-linecap="round"/>
+    <path d="M4 37q6-5 12 0t12 0 12 0 12 0" fill="none" stroke="#A8D3E6" stroke-width="3.4" stroke-linecap="round"/>
+    <path d="M4 44q6-5 12 0t12 0 12 0 12 0" fill="none" stroke="#A8D3E6" stroke-width="3.4" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="sc-manga" viewBox="0 0 64 48">
+    <path d="M10 37q0-21 22-21t22 21Z" fill="#FFFFFF" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="32" cy="27" r="5.5" fill="#A8D3E6" stroke="#3E3A39" stroke-width="2.6"/>
+    <path d="M40 3h19v12h-8l-4 5v-5h-7Z" fill="#F6D27A" stroke="#3E3A39" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M5 37h54" stroke="#3E3A39" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="sc-plane" viewBox="0 0 64 48">
+    <ellipse cx="16" cy="11" rx="11" ry="6.5" fill="#FFFFFF" stroke="#3E3A39" stroke-width="2.6"/>
+    <ellipse cx="48" cy="38" rx="10" ry="6" fill="#FFFFFF" stroke="#3E3A39" stroke-width="2.6"/>
+    <path d="M9 28 50 15l5 6-24 13-2 9-6-2 1-7-11 2-4-4 8-4Z" fill="#F2A497" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/>
+  </symbol>
+
+  <symbol id="ic-plane" viewBox="0 0 24 24"><path d="M21 3 3 10.6l7.1 2.3L13 21Z" fill="currentColor"/><path d="M10.1 12.9 21 3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="ic-train" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="14" rx="3.5"/><path d="M8 7.5h8M7.5 20 5.5 22M16.5 20l2 2"/></g><circle cx="9" cy="13" r="1.3" fill="currentColor"/><circle cx="15" cy="13" r="1.3" fill="currentColor"/></symbol>
+  <symbol id="ic-bus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="3.5"/><path d="M3 10.5h18M7 20v-2M17 20v-2"/></g><circle cx="7.5" cy="14" r="1.2" fill="currentColor"/><circle cx="16.5" cy="14" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="ic-rope" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h20M12 5v3.5"/><rect x="6.5" y="8.5" width="11" height="9" rx="3"/><path d="M9 12.5h6"/></g></symbol>
+  <symbol id="ic-boat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15.5h18l-2.6 5.5H5.6Z"/><path d="M12 3v12.5"/><path d="M12 5.5 18 10l-6 1.8Z"/></g></symbol>
+  <symbol id="ic-walk" viewBox="0 0 24 24"><circle cx="13" cy="4" r="2.1" fill="currentColor"/><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8.5 10 13l-2.5 7M13 8.5l3.5 2.5 1 4M10 13l4 3 .5 5"/></g></symbol>
+  <symbol id="ic-ski" viewBox="0 0 24 24"><path d="M2.5 20 10 6l3.6 6.2L16.5 8 22 20Z" fill="currentColor"/></symbol>
+  <symbol id="ic-food" viewBox="0 0 24 24"><path d="M2.5 11h19c0 5.5-4.3 9-9.5 9s-9.5-3.5-9.5-9Z" fill="currentColor"/><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 8 11 3M14 8l3.5-4.5"/></g></symbol>
+  <symbol id="ic-stay" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5 12 3.5l8.5 7V20h-17Z"/><path d="M9.5 20v-5.5h5V20"/></g></symbol>
+  <symbol id="ic-shop" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7.5h15L18 20.5H6Z"/><path d="M9 7.5V6a3 3 0 0 1 6 0v1.5"/></g></symbol>
+  <symbol id="ic-star" viewBox="0 0 24 24"><path d="m12 2.5 2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.6l-5.9 3.1 1.2-6.6-4.8-4.6 6.6-.9Z" fill="currentColor"/></symbol>
+  <symbol id="ic-bang" viewBox="0 0 24 24"><path d="M12 2.5 22.5 21H1.5Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M12 9.5v4.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17.5" r="1.3" fill="currentColor"/></symbol>
+  <symbol id="ic-check" viewBox="0 0 24 24"><path d="m4 12.5 5.5 5.5L20 6" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="ic-motion" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 4.5v3M12 16.5v3M4.5 12h3M16.5 12h3M6.7 6.7l2.1 2.1M15.2 15.2l2.1 2.1M17.3 6.7l-2.1 2.1M8.8 15.2l-2.1 2.1"/></g><circle cx="12" cy="12" r="2.4" fill="currentColor"/></symbol>
+  <symbol id="ic-flake" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M20.7 7 3.3 17"/><path d="M12 6.5 9.4 4.4M12 6.5l2.6-2.1M12 17.5l-2.6 2.1M12 17.5l2.6 2.1"/></g></symbol>
+</svg>
+
+<nav class="topbar">
+  <div class="wrap">
+    <div class="brand">
+      <svg viewBox="0 0 60 80" aria-hidden="true"><use href="#juhyo"/></svg>
+      <span>仙台藏王</span>
+    </div>
+    <div class="navlinks">
+      <a href="#top">首頁</a>
+      <a href="#flight">航班</a>
+      <a href="#plan">行程</a>
+      <a href="#eat">美食</a>
+      <a href="#todo">待辦</a>
+      <a href="#stay">住宿</a>
+    </div>
+    <button class="motion-btn" id="motionBtn" type="button" aria-pressed="false" title="減少動態效果" aria-label="減少動態效果">
+      <svg aria-hidden="true"><use href="#ic-motion"/></svg>
+    </button>
+  </div>
+</nav>
+
+<main>
+  <section id="top" class="hero">
+    <div class="wrap">
+      <div class="hero-art">
+        <svg viewBox="0 0 400 230" role="img" aria-label="藏王樹冰、纜車與雪山插圖">
+          <rect width="400" height="230" fill="#A8D3E6"/>
+          <circle class="an-spin" cx="345" cy="55" r="27" fill="#F6D27A" stroke="#3E3A39" stroke-width="3"/>
+          <path class="an-spin" d="M345 20v-9M345 99v9M310 55h-9M389 55h9M320 30l-6-6M370 80l6 6M370 30l6-6M320 80l-6 6" stroke="#3E3A39" stroke-width="3" stroke-linecap="round" fill="none"/>
+          <path d="M30 190 125 62l95 128Z" fill="#FFFFFF" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M125 62l34 46q-17-11-34-2-17-9-34 2Z" fill="#A8D3E6" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M195 190 265 90l70 100Z" fill="#B9DAA5" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M265 90l24 34q-12-8-24-1-12-7-24 1Z" fill="#FFFFFF" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M8 44q196 44 388-8" fill="none" stroke="#3E3A39" stroke-width="3" stroke-linecap="round"/>
+          <g class="an-glide"><use href="#gondola" x="178" y="42" width="48" height="52"/></g>
+          <path d="M0 186q100-16 200-6t200-8v58H0Z" fill="#FFFFFF"/>
+          <path d="M0 186q100-16 200-6t200-8" fill="none" stroke="#3E3A39" stroke-width="3" stroke-linecap="round"/>
+          <g class="an-sway"><use href="#juhyo" x="34" y="112" width="60" height="80"/></g>
+          <g class="an-sway" style="animation-delay:-1.5s"><use href="#juhyo" x="92" y="126" width="48" height="64"/></g>
+          <g class="an-sway" style="animation-delay:-3s"><use href="#juhyo" x="140" y="118" width="55" height="73"/></g>
+          <use href="#pine" x="286" y="136" width="34" height="53"/>
+          <use href="#pine" x="322" y="146" width="28" height="44"/>
+          <g fill="#FFFFFF" stroke="#3E3A39" stroke-width="2.2">
+            <circle class="flake" cx="60" cy="0" r="4" style="animation-delay:0s"/>
+            <circle class="flake" cx="150" cy="0" r="3" style="animation-delay:-2.2s"/>
+            <circle class="flake" cx="235" cy="0" r="4.5" style="animation-delay:-4.1s"/>
+            <circle class="flake" cx="300" cy="0" r="3.4" style="animation-delay:-1.1s"/>
+            <circle class="flake" cx="370" cy="0" r="4" style="animation-delay:-5.4s"/>
+            <circle class="flake" cx="105" cy="0" r="3.2" style="animation-delay:-3.3s"/>
+          </g>
+        </svg>
+      </div>
+      <h1>仙台藏王滑雪行</h1>
+      <p class="dates">2027／01／02（六）－ 01／11（一・成人之日）</p>
+      <div class="chips">
+        <span class="chip c1">10 天 9 夜</span>
+        <span class="chip c2">2 人</span>
+        <span class="chip c3">全程大眾運輸</span>
+        <span class="chip c4">藏王滑雪 2 天</span>
+      </div>
+      <div class="countdown">
+        <div class="num" id="cdNum">—</div>
+        <div class="lbl" id="cdLbl">計算中</div>
+        <svg class="snow an-bob" aria-hidden="true" style="color:#3E3A39"><use href="#ic-flake"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <section id="flight">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="dot" style="background:#F2A497"></span>
+        <h2>航班</h2>
+        <span class="sub">桃園 ⇄ 仙台</span>
+      </div>
+      <div class="flights">
+        <div class="flight">
+          <div class="top">
+            <span class="way go">去程</span>
+            <span class="tbd">JX862</span>
+            <span class="when">01/02 六</span>
+          </div>
+          <div class="route">
+            <div class="port"><div class="t">11:50</div><div class="n">TPE 桃園 T1</div></div>
+            <div class="mid"><svg aria-hidden="true" style="color:#3E3A39"><use href="#ic-plane"/></svg><span class="dashline"></span></div>
+            <div class="port r"><div class="t">16:00</div><div class="n">SDJ 仙台空港</div></div>
+          </div>
+          <div class="note">星宇航空・A330-900・經濟艙 H。航程約 3 小時 10 分，午餐在機上。落地後走機場 Access 線進市區，約 25 分。</div>
+        </div>
+        <div class="flight">
+          <div class="top">
+            <span class="way back">回程</span>
+            <span class="tbd">JX863</span>
+            <span class="when">01/11 一</span>
+          </div>
+          <div class="route">
+            <div class="port"><div class="t">17:25</div><div class="n">SDJ 仙台空港</div></div>
+            <div class="mid"><svg aria-hidden="true" style="color:#3E3A39"><use href="#ic-plane"/></svg><span class="dashline"></span></div>
+            <div class="port r"><div class="t">20:35</div><div class="n">TPE 桃園 T1</div></div>
+          </div>
+          <div class="note">星宇航空・A330-900・經濟艙 L。航程約 4 小時 10 分，晚餐在機上。抓起飛前 2.5 小時 → 14:55 到機場 → 14:20 從仙台站出發，上午還有完整時間。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="plan">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="dot" style="background:#A8D3E6"></span>
+        <h2>每日行程</h2>
+        <span class="sub" id="daySub"></span>
+      </div>
+      <div class="daybar" id="daybar" role="tablist" aria-label="選擇日期"></div>
+      <div id="dayPanel"></div>
+    </div>
+  </section>
+
+  <section id="eat">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="dot" style="background:#F6D27A"></span>
+        <h2>餐廳參考</h2>
+        <span class="sub" id="eatSub"></span>
+      </div>
+      <div id="eatWrap"></div>
+    </div>
+  </section>
+
+  <section id="todo">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="dot" style="background:#B9DAA5"></span>
+        <h2>行前待辦</h2>
+        <span class="sub">打勾會記在這台裝置</span>
+      </div>
+      <div class="progress">
+        <div class="bar"><div class="fill" id="pgFill"></div></div>
+        <div class="cnt" id="pgCnt">0 / 0</div>
+      </div>
+      <div id="todoWrap"></div>
+    </div>
+  </section>
+
+  <section id="stay">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="dot" style="background:#F6D27A"></span>
+        <h2>住宿</h2>
+        <span class="sub">共 9 晚</span>
+      </div>
+      <div class="stays">
+        <div class="stay">
+          <div class="hd">
+            <svg viewBox="0 0 64 48" aria-hidden="true"><use href="#sc-city"/></svg>
+            <div><div class="nm">仙台華盛頓</div><div class="nt">1 晚・1/2</div></div>
+          </div>
+          <div class="nights"><span class="night">1/2</span></div>
+          <ul>
+            <li>落地當天住，隔天一早搭 10:00 的巴士上藏王。</li>
+          </ul>
+        </div>
+        <div class="stay">
+          <div class="hd">
+            <svg viewBox="0 0 64 48" aria-hidden="true"><use href="#sc-ski"/></svg>
+            <div><div class="nm">藏王溫泉 旅館</div><div class="nt">3 晚・待訂</div></div>
+          </div>
+          <div class="nights"><span class="night">1/3</span><span class="night">1/4</span><span class="night">1/5</span></div>
+          <ul>
+            <li>只帶過夜包上山，雪具到當地租。</li>
+            <li>1/6 早上退房後先寄放行李，上山看完樹冰再回來拿。</li>
+          </ul>
+        </div>
+        <div class="stay">
+          <div class="hd">
+            <svg viewBox="0 0 64 48" aria-hidden="true"><use href="#sc-onsen"/></svg>
+            <div><div class="nm">星野度假村 界 秋保</div><div class="nt">1 晚・1/6</div></div>
+          </div>
+          <div class="nights"><span class="night">1/6</span></div>
+          <ul>
+            <li>Check-in 只到 18:00，不接受時段外。</li>
+            <li>巴士站「界秋保前」就在飯店正門口，下車即到。</li>
+            <li>晚餐会席料理；せせらぎラウンジ 地酒・上生菓子 free flow。</li>
+          </ul>
+        </div>
+        <div class="stay">
+          <div class="hd">
+            <svg viewBox="0 0 64 48" aria-hidden="true"><use href="#sc-city"/></svg>
+            <div><div class="nm">三井</div><div class="nt">3 晚・1/7–1/9</div></div>
+          </div>
+          <div class="nights"><span class="night">1/7</span><span class="night">1/8</span><span class="night">1/9</span></div>
+          <ul>
+            <li>水族館、Outlet、朝市、金蛇水神社都從這裡出發。</li>
+          </ul>
+        </div>
+        <div class="stay">
+          <div class="hd">
+            <svg viewBox="0 0 64 48" aria-hidden="true"><use href="#sc-plane"/></svg>
+            <div><div class="nm">多美迎 Dormy Inn</div><div class="nt">1 晚・1/10</div></div>
+          </div>
+          <div class="nights"><span class="night">1/10</span></div>
+          <ul>
+            <li>最後一晚，隔天搭 Access 線去機場。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="line"></div>
+      <p>一路順風，雪季小心保暖 ⛄</p>
+    </div>
+  </footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- 減少動態效果 ---------- */
+  var root = document.documentElement, mb = document.getElementById("motionBtn");
+  var MKEY = "szski-motion";
+  function readLS(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function writeLS(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+  var sysReduce = false;
+  try { sysReduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch(e){}
+  var motionOff = readLS(MKEY) === "off" || (readLS(MKEY) === null && sysReduce);
+  function applyMotion(){
+    root.setAttribute("data-motion", motionOff ? "off" : "on");
+    mb.setAttribute("aria-pressed", motionOff ? "true" : "false");
+    mb.title = motionOff ? "動態效果已關閉" : "減少動態效果";
+  }
+  applyMotion();
+  mb.addEventListener("click", function(){
+    motionOff = !motionOff; writeLS(MKEY, motionOff ? "off" : "on"); applyMotion();
+  });
+
+  /* ---------- 倒數 ---------- */
+  var START = new Date(2027,0,2), END = new Date(2027,0,11);
+  var today = new Date(); today.setHours(0,0,0,0);
+  var days = Math.round((START - today) / 86400000);
+  var numEl = document.getElementById("cdNum"), lblEl = document.getElementById("cdLbl");
+  if (days > 0) { numEl.textContent = days; lblEl.innerHTML = "天後出發<br>JX862・11:50 桃園 T1"; }
+  else if (days === 0) { numEl.textContent = "0"; lblEl.innerHTML = "今天出發！<br>11:50 桃園 T1 起飛"; }
+  else if (today <= END) {
+    var n = Math.round((today - START)/86400000) + 1;
+    numEl.textContent = "D" + n; lblEl.innerHTML = "旅程進行中<br>第 " + n + " 天";
+  } else { numEl.textContent = "✓"; lblEl.innerHTML = "旅程已結束<br>辛苦了，再排下一趟"; }
+
+  /* ---------- 標籤定義 ---------- */
+  var TAG = {
+    plane:["飛機","ic-plane","coral"], train:["電車","ic-train","mizu"],
+    bus:["巴士","ic-bus","waka"],      rope:["纜車","ic-rope","yama"],
+    boat:["船","ic-boat","mizu"],      walk:["步行","ic-walk","waka"],
+    ski:["雪場","ic-ski","mizu"],      food:["美食","ic-food","coral"],
+    stay:["住宿","ic-stay","yama"],    shop:["購物","ic-shop","coral"]
+  };
+
+  /* ---------- 行程資料 ---------- */
+  var DAYS = [
+    { n:1, date:"01/02", w:"六", stay:"仙台華盛頓", scene:"sc-city", theme:"t-coral", title:"抵達仙台．BiVi 東口", items:[
+      {t:"11:50", h:"JX862 桃園 T1 起飛", d:"午餐在機上・航程約 3 小時 10 分", tags:["plane"]},
+      {t:"16:00", h:"抵達仙台機場 SDJ", d:"入境、領行李", tags:["plane"], must:true},
+      {t:"16:40", h:"機場 2 樓買點心", d:"毛豆奶昔、喜久水庵大福、萩之月", tags:["shop"]},
+      {t:"17:10", h:"機場 Access 線 → JR 仙台站", d:"直達免換車・約 25 分・每小時 1–3 班", tags:["train"]},
+      {t:"17:50", h:"仙台華盛頓 Check in", d:"放行李", tags:["stay"]},
+      {t:"晚餐", h:"待定", tags:["food"]},
+      {t:"傍晚", h:"BiVi 仙台駅東口", d:"2 樓有扭蛋，可以吃章魚燒", tags:["shop"],
+        warn:"走法：中央剪票口出站 → 2 樓東西自由通路往東口 → 到東口往左手邊 → 手扶梯下 1 樓，約 1 分鐘，拖著行李也方便。"}
+    ]},
+    { n:2, date:"01/03", w:"日", stay:"藏王溫泉", scene:"sc-ski", theme:"t-mizu", title:"上山．樹冰點燈", items:[
+      {t:"早餐", h:"待定", tags:["food"]},
+      {t:"上午", h:"採購零食泡麵", d:"上山前先補貨", tags:["shop"]},
+      {t:"10:00", h:"仙台站東口 76 號出口 → 藏王溫泉", d:"已訂 10:00 的車票・11:25 抵達", tags:["bus"], must:true,
+        warn:"1/10–3/1 期間 10:00 班次只在週末假日運行，1/3 不受影響。"},
+      {t:"午餐", h:"待定", tags:["food"]},
+      {t:"下午", h:"溫泉街逛逛", d:"山口餅屋的麻糬可以試試", tags:["walk"]},
+      {t:"晚餐", h:"待定", tags:["food"]},
+      {t:"18:00", h:"纜車看樹冰點燈", d:"地藏山頂站・往復 ¥4,600", tags:["rope"], must:true,
+        warn:"上行最終 19:45 發。1/4、1/5 沒有點燈，1/3 是這趟唯一的機會。"}
+    ]},
+    { n:3, date:"01/04", w:"一", stay:"藏王溫泉", scene:"sc-ski", theme:"t-mizu", title:"滑雪一整天", items:[
+      {t:"早餐", h:"待定", tags:["food"]},
+      {t:"全日", h:"滑雪一整天", d:"纜車2日券第 1 天", tags:["ski"], must:true},
+      {t:"晚餐", h:"待定", tags:["food"]}
+    ]},
+    { n:4, date:"01/05", w:"二", stay:"藏王溫泉", scene:"sc-ski", theme:"t-mizu", title:"滑雪一整天", items:[
+      {t:"早餐", h:"待定", tags:["food"]},
+      {t:"全日", h:"滑雪一整天", d:"纜車2日券第 2 天", tags:["ski"], must:true},
+      {t:"晚餐", h:"待定", tags:["food"]}
+    ]},
+    { n:5, date:"01/06", w:"三", stay:"界 秋保", scene:"sc-onsen", theme:"t-yama", title:"下山．移動到秋保", items:[
+      {t:"早上", h:"退房、寄放行李", tags:["stay"]},
+      {t:"早餐", h:"待定", tags:["food"]},
+      {t:"08:30", h:"纜車看樹冰", d:"地藏山頂・往復 ¥4,600・首班 8:30", tags:["rope"], must:true},
+      {t:"11:00", h:"山交巴士 → 山形站", d:"約 40 分・約 11:40 抵達", tags:["bus"],
+        warn:"不搭 15:30 的仙台直達高速巴士，改走山形轉乘，時間寬鬆很多。山交巴士實際時刻要再查。"},
+      {t:"午餐", h:"山形站 或 仙台站", tags:["food"]},
+      {t:"下午", h:"仙山線 → 仙台站", d:"約 80 分", tags:["train"]},
+      {t:"下午", h:"仙台西部ライナー → 界秋保前", d:"西口巴士總站 63 號站台・約 30 分・下車即到飯店門口", tags:["bus"],
+        warn:"界秋保 Check-in 只到 18:00，照這個走法下午就會到，很充裕。"},
+      {t:"晚餐", h:"界 会席料理", tags:["food"], must:true}
+    ]},
+    { n:6, date:"01/07", w:"四", stay:"三井", scene:"sc-city", theme:"t-waka", title:"回仙台．車站百貨", items:[
+      {t:"早餐", h:"界", tags:["food"]},
+      {t:"上午", h:"退房、搭車前往仙台", tags:["bus"]},
+      {t:"午餐", h:"待定", tags:["food"]},
+      {t:"下午", h:"三井 Check in、放行李", tags:["stay"]},
+      {t:"下午", h:"逛車站附近百貨", tags:["shop"]},
+      {t:"晚餐", h:"待定", tags:["food"]}
+    ]},
+    { n:7, date:"01/08", w:"五", stay:"三井", scene:"sc-sea", theme:"t-mizu", title:"水族館．Outlet", items:[
+      {t:"早餐", h:"待定", tags:["food"]},
+      {t:"上午", h:"JR 仙石線 → 中野榮站", d:"約 18 分", tags:["train"]},
+      {t:"上午", h:"仙台うみの杜水族館", d:"餵企鵝 ¥300，有一小杯魚", tags:["walk"], must:true,
+        warn:"餵企鵝每天只有早上一場，先查時間再排動線。車站步行 15 分，或轉ミヤコーバス「仙台うみの杜水族館線」單程 ¥200。"},
+      {t:"下午", h:"三井 Outlet Park 仙台港", tags:["shop"]},
+      {t:"晚餐", h:"Outlet Park 美食街", tags:["food"]}
+    ]},
+    { n:8, date:"01/09", w:"六", stay:"三井", scene:"sc-city", theme:"t-waka", title:"朝市．金蛇水神社", items:[
+      {t:"早餐", h:"朝日市場", tags:["food"]},
+      {t:"上午", h:"金蛇水神社", d:"仙台站 → 岩沼站 → 轉車・共約 30–40 分", tags:["train"],
+        warn:"電車＋計程車約 ¥1,350 起（岩沼站 20 分＋計程車 10 分、車資 ¥1,500–1,800）。電車＋岩沼市民巴士約 ¥550 起，但班次 1–2 小時 1 班且只收現金。"},
+      {t:"下午", h:"待定"},
+      {t:"晚餐", h:"待定", tags:["food"]}
+    ]},
+    { n:9, date:"01/10", w:"日", stay:"多美迎", scene:"sc-manga", theme:"t-coral", title:"石之森萬畫館", items:[
+      {t:"早餐", h:"待定", tags:["food"]},
+      {t:"上午", h:"待定"},
+      {t:"下午", h:"石之森萬畫館", must:true,
+        warn:"行前查一下整修休館期間。"},
+      {t:"晚餐", h:"待定", tags:["food"]},
+      {t:"住宿", h:"多美迎 Dormy Inn", tags:["stay"]}
+    ]},
+    { n:10, date:"01/11", w:"一", stay:"返程", scene:"sc-plane", theme:"t-yama", title:"返程", items:[
+      {t:"早餐", h:"待定", tags:["food"]},
+      {t:"上午", h:"待定", d:"回程班機傍晚才飛，上午到中午都能用"},
+      {t:"午餐", h:"待定", tags:["food"]},
+      {t:"13:50", h:"回飯店領行李、整理", tags:["stay"]},
+      {t:"14:20", h:"仙台站 → 仙台機場", d:"Access 線・約 25 分", tags:["train"]},
+      {t:"14:55", h:"仙台機場報到", d:"起飛前 2.5 小時", tags:["plane"], must:true,
+        warn:"成人之日連假，機場人會多，抓寬一點。"},
+      {t:"17:25", h:"JX863 起飛", d:"晚餐在機上・20:35 抵桃園 T1", tags:["plane"]}
+    ]}
+  ];
+
+  /* ---------- 渲染 ---------- */
+  function svgUse(id){ return '<svg aria-hidden="true"><use href="#' + id + '"/></svg>'; }
+
+  function tagsHTML(it){
+    var out = "";
+    if (it.must) out += '<span class="badge-must">' + svgUse("ic-star") + '必去</span>';
+    if (it.book) out += '<span class="badge-book">需訂位</span>';
+    (it.tags || []).forEach(function(k){
+      var t = TAG[k]; if(!t) return;
+      out += '<span class="tag ' + t[2] + '">' + svgUse(t[1]) + t[0] + '</span>';
+    });
+    return out ? '<div class="tags">' + out + '</div>' : "";
+  }
+
+  function dayHTML(d){
+    var evs = d.items.map(function(it){
+      return '<div class="ev' + (it.must ? " must" : "") + '">' +
+        '<span class="bead"></span>' +
+        '<span class="time">' + it.t + '</span>' +
+        '<div class="ttl">' + it.h + '</div>' +
+        (it.d ? '<div class="det">' + it.d + '</div>' : "") +
+        tagsHTML(it) +
+        (it.warn ? '<div class="warn">' + svgUse("ic-bang") + '<span>' + it.warn + '</span></div>' : "") +
+        '</div>';
+    }).join("");
+    return '<div class="daycard pop">' +
+      '<div class="dayhead ' + d.theme + '">' +
+        '<div class="txt">' +
+          '<div class="big">Day ' + d.n + '　' + d.date + '（' + d.w + '）</div>' +
+          '<div class="small">' + d.title + '</div>' +
+          '<span class="stay-tag">' + svgUse("ic-stay") + '住：' + d.stay + '</span>' +
+        '</div>' +
+        '<svg class="scene" viewBox="0 0 64 48" aria-hidden="true"><use href="#' + d.scene + '"/></svg>' +
+      '</div>' +
+      '<div class="tl">' + evs + '</div>' +
+    '</div>';
+  }
+
+  var bar = document.getElementById("daybar"),
+      panel = document.getElementById("dayPanel"),
+      sub = document.getElementById("daySub"),
+      current = 0;
+
+  DAYS.forEach(function(d, i){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "daypill"; b.setAttribute("role","tab");
+    b.setAttribute("aria-selected", i === 0 ? "true" : "false");
+    b.innerHTML = '<div class="n">D' + d.n + '</div><div class="d">' + d.date + ' ' + d.w + '</div>';
+    b.addEventListener("click", function(){ show(i, true); });
+    bar.appendChild(b);
+  });
+
+  function show(i, scrollPill){
+    current = i;
+    Array.prototype.forEach.call(bar.children, function(el, j){
+      el.setAttribute("aria-selected", j === i ? "true" : "false");
+    });
+    panel.innerHTML = dayHTML(DAYS[i]);
+    sub.textContent = DAYS[i].items.length + " 個行程";
+    if (scrollPill && bar.children[i].scrollIntoView) {
+      try { bar.children[i].scrollIntoView({behavior:"smooth", block:"nearest", inline:"center"}); } catch(e){}
+    }
+  }
+
+  /* 預設顯示：出發前看 Day 1，旅程中看當天 */
+  var openIdx = 0;
+  if (today >= START && today <= END) openIdx = Math.round((today - START)/86400000);
+  show(openIdx, false);
+
+  /* ---------- 餐廳參考 ---------- */
+  var EATS = [
+    { area:"仙台市區", pin:"a", items:[
+      {n:"牛たん 一仙", d:"牛舌・一番町 4-3-3 B1F"},
+      {n:"Kotora 仙台駅前", d:"燒肉", b:[["需訂位","y"]]},
+      {n:"ふじやま", d:"拉麵", b:[["週五 17:30–20:30","g"]]},
+      {n:"鶏が好きだと酒びたい", d:"居酒屋", b:[["條碼點餐、無中文","m"]]},
+      {n:"だし廊 DASHIRO", d:"高湯拉麵・南町通り本店", b:[["只收現金","m"]]},
+      {n:"もちだや", d:"拉麵・定食"},
+      {n:"ラーメン海一 国分町", d:"拉麵", b:[["只開週六日一午餐","g"]]},
+      {n:"Botan とんかつ", d:"炸豬排", b:[["週六日 17–19 時段","g"]]},
+      {n:"鯛吉 名掛丁本店", d:"薄皮鯛魚燒"},
+      {n:"cafe haven\u0027t we met opus", d:"咖啡下午茶"},
+      {n:"Maison Cœlacanthe", d:"甜點"},
+      {n:"Kuon", d:"甜點"},
+      {n:"BiVi 仙台駅東口", d:"章魚燒・東口步行 1 分、2 樓有扭蛋"},
+      {n:"Outlet Park 美食街", d:"三井 Outlet Park 仙台港（1/8 晚餐）"}
+    ]},
+    { area:"仙台朝市", pin:"b", items:[
+      {n:"齊藤惣菜店", d:"可樂餅", b:[["約 17:00 收攤","r"]]},
+      {n:"浜伸 渡辺商店（はましん食堂）", d:"海鮮早餐", b:[["假日可能休","r"]],
+        note:"前一天先打 022-222-2048 確認"},
+      {n:"朝日市場", d:"1/9 早餐排這裡"},
+      {n:"Cafe 青山文庫", d:"7:30 開門、無休", b:[["朝市公休時的備案","m"]]}
+    ]},
+    { area:"伴手禮・點心", pin:"d", items:[
+      {n:"九重本舗玉澤 一番町店", d:"霜ばしら", b:[["易完售","r"],["限購 2 份","y"]],
+        note:"開門前就常完售，要早點去排"},
+      {n:"白松がモナカ", d:"最中・一番町"},
+      {n:"萩の月", d:"仙台名物・機場 2 樓也有"},
+      {n:"ずんだ茶寮 ずんだ小径", d:"仙台站內 3F"},
+      {n:"喜久水庵 大福", d:"機場 2 樓"},
+      {n:"ずんだシェイク 毛豆奶昔", d:"機場 2 樓"}
+    ]},
+    { area:"藏王溫泉", pin:"c", items:[
+      {n:"かしぇる Kasheru", d:"晚餐", b:[["需訂位","y"],["只收現金","m"],["週一公休","r"]]},
+      {n:"ろばた", d:"晚餐・爐端燒", b:[["務必訂位","y"]]},
+      {n:"稲花餅", d:"田中屋・山口屋（山口餅屋）", b:[["易完售","r"]],
+        note:"下午常完售，看到就先買"},
+      {n:"山口餅屋", d:"麻糬，印件上特別註記好吃"}
+    ]},
+    { area:"秋保・界", pin:"c", items:[
+      {n:"界 秋保 会席料理", d:"1/6 晚餐"},
+      {n:"せせらぎラウンジ", d:"地酒・上生菓子 free flow、ご当地楽"},
+      {n:"主婦の店さいち", d:"おはぎ・秋保名物", b:[["易完售","r"],["目前沒排","m"]],
+        note:"下午常完售。1/7 退房前想吃的話要早起繞過去"}
+    ]},
+    { area:"石卷（1/10）", pin:"b", items:[
+      {n:"藤や食堂", d:"石巻炒麵"}
+    ]},
+    { area:"目前不在路線上", pin:"a", note:"舊版行程的店，松島・鹽釜那天拿掉後就沒排到了，留著當備案。", items:[
+      {n:"すし哲", d:"鹽釜握壽司", b:[["開門就到","r"]]},
+      {n:"かき小屋", d:"松島烤牡蠣"},
+      {n:"定義とうふ店", d:"三角油豆腐・定義如來西方寺旁", b:[["單程約 1 小時","m"]],
+        note:"仙台站西口搭市營巴士到「定義」終點，來回約 3 小時。要吃得空出半天，目前沒有這樣的空檔"}
+    ]}
+  ];
+
+  (function(){
+    var ew = document.getElementById("eatWrap"), n = 0;
+    ew.innerHTML = EATS.map(function(g){
+      var rows = g.items.map(function(it){
+        n++;
+        var bs = (it.b || []).map(function(b){
+          return '<span class="bdg ' + b[1] + '">' + b[0] + '</span>';
+        }).join("");
+        return '<div class="eat">' +
+          '<div class="n">' + it.n + '</div>' +
+          (it.d ? '<div class="d">' + it.d + '</div>' : "") +
+          (bs ? '<div class="bs">' + bs + '</div>' : "") +
+          (it.note ? '<div class="warn">' + svgUse("ic-bang") + '<span>' + it.note + '</span></div>' : "") +
+        '</div>';
+      }).join("");
+      return '<div class="eatgroup">' +
+        '<h3><span class="pin ' + g.pin + '"></span>' + g.area + '</h3>' +
+        (g.note ? '<div class="anote">' + g.note + '</div>' : "") +
+        '<div class="rows">' + rows + '</div>' +
+      '</div>';
+    }).join("");
+    document.getElementById("eatSub").textContent = n + " 間店";
+  })();
+
+  /* ---------- 待辦清單 ---------- */
+  var TODO = [
+    { title:"要訂", pin:"a", items:[
+      { id:"bus-go",    t:"仙台 → 藏王 高速巴士", s:"1/3 10:00 班次・已訂" },
+      { id:"rope-night",t:"樹冰點燈纜車票（1/3）", s:"往復 ¥4,600・官網 WEB 預約" },
+      { id:"lift-2day", t:"纜車2日券（1/4–1/5）", s:"WAmazing・NT$2,780 起・起始日選 1/4" },
+      { id:"rope-day",  t:"白天纜車票（1/6）", s:"往復 ¥4,600・接近日期再訂" },
+      { id:"h-wash",    t:"仙台華盛頓（1/2）", s:"1 晚" },
+      { id:"h-zao",     t:"藏王溫泉旅館（1/3–1/5）", s:"3 晚・只帶過夜包上山" },
+      { id:"h-kai",     t:"界 秋保（1/6）", s:"1 晚・Check-in 只到 18:00" },
+      { id:"h-mitsui",  t:"三井（1/7–1/9）", s:"3 晚" },
+      { id:"h-dormy",   t:"多美迎 Dormy Inn（1/10）", s:"1 晚" },
+      { id:"flight",    t:"來回機票", s:"已訂・星宇 JX862 / JX863" }
+    ]},
+    { title:"行前查", pin:"b", items:[
+      { id:"c-yamako",  t:"藏王溫泉 → 山形站 山交巴士時刻", s:"1/6 要對 11:00 那班" },
+      { id:"c-senzan",  t:"山形站 仙山線班距", s:"1/6 轉乘仙台" },
+      { id:"c-light",   t:"2026-27 樹冰點燈日期", s:"確認 1/3 確實有開" },
+      { id:"c-zaobus",  t:"2026-27 仙台⇄藏王巴士時刻", s:"印件上的是上一季的" },
+      { id:"c-penguin", t:"水族館餵企鵝時間", s:"¥300・每天只有早上一場" },
+      { id:"c-manga",   t:"石ノ森萬畫館 整修休館期間", s:"1/10 的重點" },
+      { id:"c-kanahebi",t:"金蛇水神社 岩沼市民巴士時刻", s:"1–2 小時 1 班・只收現金" },
+      { id:"c-kai",     t:"界秋保官網「路線バス案内」站牌位置", s:"1/6 下車點" }
+    ]}
+  ];
+
+  var TKEY = "szski-todo-v1";
+  var state = {};
+  try { state = JSON.parse(readLS(TKEY) || "{}") || {}; } catch(e){ state = {}; }
+
+  var wrap = document.getElementById("todoWrap");
+  var total = 0;
+  wrap.innerHTML = TODO.map(function(g){
+    var rows = g.items.map(function(it){
+      total++;
+      var on = state[it.id] ? " checked" : "";
+      return '<div class="todo">' +
+        '<input type="checkbox" id="' + it.id + '" data-id="' + it.id + '"' + on + '>' +
+        '<label class="box" for="' + it.id + '">' + svgUse("ic-check") + '</label>' +
+        '<label class="lab" for="' + it.id + '">' + it.t + '<small>' + it.s + '</small></label>' +
+      '</div>';
+    }).join("");
+    return '<div class="todogroup"><h3><span class="pin ' + g.pin + '"></span>' + g.title + '</h3>' + rows + '</div>';
+  }).join("");
+
+  var fill = document.getElementById("pgFill"), cnt = document.getElementById("pgCnt");
+  function refresh(){
+    var done = wrap.querySelectorAll('input[type="checkbox"]:checked').length;
+    fill.style.width = total ? (done / total * 100) + "%" : "0%";
+    cnt.textContent = done + " / " + total;
+  }
+  wrap.addEventListener("change", function(e){
+    var el = e.target;
+    if (!el || el.type !== "checkbox") return;
+    state[el.dataset.id] = el.checked;
+    try { writeLS(TKEY, JSON.stringify(state)); } catch(err){}
+    refresh();
+  });
+  refresh();
+})();
+</script>
+
+</body>
+</html>

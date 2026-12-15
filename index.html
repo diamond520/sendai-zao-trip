@@ -234,6 +234,36 @@ section{padding-block:34px;scroll-margin-top:calc(60px + env(safe-area-inset-top
 .todo .lab small{display:block;font-size:12.5px;color:var(--ink-soft)}
 .todo input:checked ~ .lab{text-decoration:line-through;color:var(--ink-soft)}
 
+.todogroup h3 .pin.c{background:var(--wakatake)} .todogroup h3 .pin.d{background:var(--yamabuki)}
+.todo .del{
+  margin-left:auto;flex:0 0 auto;border:2px solid var(--ink);border-radius:999px;
+  background:var(--washi);width:26px;height:26px;padding:0;margin-top:2px;
+  font-size:15px;line-height:1;display:grid;place-items:center;
+}
+.todo .del:hover{background:var(--coral)}
+
+/* ---------- buy ---------- */
+.syncbar{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-soft);margin-bottom:12px;line-height:1.5}
+.syncbar .dotx{width:10px;height:10px;border-radius:999px;border:2px solid var(--ink);flex:0 0 auto;background:var(--cream)}
+.syncbar.on .dotx{background:var(--wakatake)}
+.syncbar.off .dotx{background:var(--coral)}
+.addbox{background:var(--paper);border:var(--bd);border-radius:var(--r-md);box-shadow:var(--pop);padding:13px 14px;margin-bottom:14px}
+.addbox .row{display:flex;gap:8px;flex-wrap:wrap}
+.addbox input[type="text"],.addbox select{
+  font-family:inherit;font-size:14.5px;color:inherit;background:var(--washi);
+  border:2.5px solid var(--ink);border-radius:var(--r-sm);padding:7px 10px;min-width:0;
+}
+.addbox input[type="text"]{flex:1 1 150px}
+.addbox select{flex:0 0 auto;max-width:100%}
+.addbox .addbtn{
+  flex:0 0 auto;border:2.5px solid var(--ink);border-radius:var(--r-sm);
+  background:var(--yamabuki);padding:7px 17px;font-weight:700;box-shadow:var(--pop-sm);
+}
+.addbox .addbtn:active{transform:translate(2px,2px);box-shadow:none}
+.addbox .addbtn[disabled]{opacity:.45;box-shadow:none}
+.addbox .wide{margin-top:8px;width:100%}
+.emptybuy{background:var(--cream);border:2px dashed var(--ink);border-radius:var(--r-md);padding:18px;text-align:center;font-size:14px;color:var(--ink-soft)}
+
 /* ---------- eat ---------- */
 .eatgroup{
   background:var(--paper);border:var(--bd);border-radius:var(--r-md);
@@ -400,6 +430,7 @@ footer .line{width:70px;height:3px;background:var(--ink);border-radius:999px;mar
       <a href="#flight">航班</a>
       <a href="#plan">行程</a>
       <a href="#eat">美食</a>
+      <a href="#buy">伴手禮</a>
       <a href="#todo">待辦</a>
       <a href="#stay">住宿</a>
     </div>
@@ -514,6 +545,30 @@ footer .line{width:70px;height:3px;background:var(--ink);border-radius:999px;mar
         <span class="sub" id="eatSub"></span>
       </div>
       <div id="eatWrap"></div>
+    </div>
+  </section>
+
+  <section id="buy">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="dot" style="background:#F2A497"></span>
+        <h2>伴手禮・待買</h2>
+        <span class="sub" id="buySub"></span>
+      </div>
+      <div class="syncbar" id="buySync"><span class="dotx"></span><span id="buySyncTxt">連線中…</span></div>
+      <div class="addbox">
+        <div class="row">
+          <input type="text" id="buyText" placeholder="想買什麼？" autocomplete="off" maxlength="40">
+          <select id="buyGroup" aria-label="分類"></select>
+          <button type="button" class="addbtn" id="buyAdd">新增</button>
+        </div>
+        <input type="text" id="buyNote" class="wide" placeholder="備註（選填：哪裡買、幾個）" autocomplete="off" maxlength="60">
+      </div>
+      <div class="progress">
+        <div class="bar"><div class="fill" id="bgFill"></div></div>
+        <div class="cnt" id="bgCnt">0 / 0</div>
+      </div>
+      <div id="buyWrap"></div>
     </div>
   </section>
 
@@ -718,9 +773,12 @@ footer .line{width:70px;height:3px;background:var(--ink);border-radius:999px;mar
     ]},
     { n:9, date:"01/10", w:"日", stay:"多美迎", scene:"sc-manga", theme:"t-coral", title:"石之森萬畫館", items:[
       {t:"早餐", h:"待定", tags:["food"]},
-      {t:"上午", h:"待定"},
-      {t:"下午", h:"石之森萬畫館", must:true,
-        warn:"行前查一下整修休館期間。"},
+      {t:"09:00", h:"榴岡天満宮", d:"仙石線「榴ケ岡」徒步 3 分・參拜免費・授與所 9:00–16:20", tags:["walk"],
+        warn:"暫定。學問之神菅原道真，御朱印 ¥500 起。單純參拜的話 6:00 就開門，可以更早走。"},
+      {t:"10:30", h:"仙台站 → 石巻站", d:"仙石東北ライン・約 1 小時", tags:["train"]},
+      {t:"午餐", h:"石巻", tags:["food"]},
+      {t:"13:00", h:"石之森萬畫館", d:"石巻站徒步 12 分・9:00–17:00・最後入館 16:30", must:true,
+        warn:"行前查一下 3 樓整修休館期間。1/9 起有仮面ライダー特展，人可能偏多。"},
       {t:"晚餐", h:"待定", tags:["food"]},
       {t:"住宿", h:"多美迎 Dormy Inn", tags:["stay"]}
     ]},
@@ -885,6 +943,281 @@ footer .line{width:70px;height:3px;background:var(--ink);border-radius:999px;mar
       '</div>';
     }).join("");
     document.getElementById("eatSub").textContent = n + " 間店";
+  })();
+
+  /* ---------- 伴手禮・待買 ---------- */
+  /* 要跟旅伴共用清單，把 Apps Script 的「網頁應用程式」網址貼進下面的引號 */
+  var SHEET_API = "";
+  /* 試算表裡的分頁名稱，之後換旅程只要改這行 */
+  var SHEET_TAB = "仙台";
+
+  (function(){
+    var GROUPS = ["仙台機場 2F","仙台站・站內","一番町 商店街","藏王溫泉","秋保・石巻","神社授與品","其他"];
+    var PIN = {"仙台機場 2F":"d","仙台站・站內":"a","一番町 商店街":"b","藏王溫泉":"c","秋保・石巻":"c","神社授與品":"b","其他":"d"};
+    var LSKEY = "szski-buy-v1";
+    var DEFAULTS = [
+      {text:"萩の月", note:"仙台最經典的銘菓", group:"仙台機場 2F"},
+      {text:"喜久水庵 大福", note:"抹茶・毛豆口味", group:"仙台機場 2F"},
+      {text:"ずんだシェイク 毛豆奶昔", note:"現做，買了當場喝", group:"仙台機場 2F"},
+      {text:"ずんだ茶寮 ずんだ小径", note:"仙台站內 3F", group:"仙台站・站內"},
+      {text:"笹かまぼこ", note:"仙台名物魚板，站內多家", group:"仙台站・站內"},
+      {text:"牛舌真空包", note:"エスパル B1，可冷藏帶回", group:"仙台站・站內"},
+      {text:"九重本舗玉澤 霜ばしら", note:"冬季限定・開門前常完售・限購 2 份", group:"一番町 商店街"},
+      {text:"白松がモナカ", note:"最中", group:"一番町 商店街"},
+      {text:"稲花餅", note:"田中屋・山口屋，下午常完售", group:"藏王溫泉"},
+      {text:"零食泡麵", note:"1/3 上山前在仙台先買", group:"藏王溫泉"},
+      {text:"主婦の店さいち おはぎ", note:"秋保名物，下午常完售", group:"秋保・石巻"},
+      {text:"石之森萬畫館 限定商品", note:"1/10 館內商店", group:"秋保・石巻"},
+      {text:"榴岡天満宮 御朱印", note:"¥500 起・授與所 9:00–16:20", group:"神社授與品"},
+      {text:"金蛇水神社 御守", note:"1/9・金運／蛇", group:"神社授與品"},
+      {text:"御朱印帳", note:"想收集的話要先備一本", group:"神社授與品"}
+    ];
+
+    var wrap = document.getElementById("buyWrap"),
+        sub  = document.getElementById("buySub"),
+        fill = document.getElementById("bgFill"),
+        cnt  = document.getElementById("bgCnt"),
+        sync = document.getElementById("buySync"),
+        syncTxt = document.getElementById("buySyncTxt"),
+        iText = document.getElementById("buyText"),
+        iNote = document.getElementById("buyNote"),
+        iGrp  = document.getElementById("buyGroup"),
+        btn   = document.getElementById("buyAdd");
+
+    GROUPS.forEach(function(g){
+      var o = document.createElement("option"); o.value = g; o.textContent = g; iGrp.appendChild(o);
+    });
+
+    var items = [], readonly = false, loading = false, lastSig = null;
+
+    function esc(x){
+      return String(x).replace(/[&<>"']/g, function(c){
+        return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+      });
+    }
+    function uid(){ return "i" + Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+    function sortItems(){
+      items.sort(function(a,b){
+        var ga = GROUPS.indexOf(a.group), gb = GROUPS.indexOf(b.group);
+        if (ga < 0) ga = 99; if (gb < 0) gb = 99;
+        if (ga !== gb) return ga - gb;
+        return (a.order || 0) - (b.order || 0);
+      });
+    }
+    function setSync(state, msg){
+      sync.className = "syncbar" + (state ? " " + state : "");
+      syncTxt.textContent = msg;
+    }
+
+    function render(){
+      lastSig = JSON.stringify(items);
+      if (loading){
+        wrap.innerHTML = '<div class="emptybuy">載入中…</div>';
+        sub.textContent = ""; fill.style.width = "0%"; cnt.textContent = "— / —";
+        return;
+      }
+      if (!items.length){
+        wrap.innerHTML = '<div class="emptybuy">還沒有東西，用上面的欄位加第一筆吧</div>';
+        sub.textContent = "0 項"; fill.style.width = "0%"; cnt.textContent = "0 / 0";
+        return;
+      }
+      var byG = {};
+      items.forEach(function(it){ (byG[it.group] || (byG[it.group] = [])).push(it); });
+      var order = GROUPS.slice();
+      Object.keys(byG).forEach(function(g){ if (order.indexOf(g) < 0) order.push(g); });
+      var html = "";
+      order.forEach(function(g){
+        var rows = byG[g]; if (!rows) return;
+        html += '<div class="todogroup"><h3><span class="pin ' + (PIN[g] || "a") + '"></span>' + esc(g) + '</h3>';
+        rows.forEach(function(it){
+          var cid = "bq-" + esc(it.id);
+          html += '<div class="todo">' +
+            '<input type="checkbox" id="' + cid + '" data-id="' + esc(it.id) + '"' +
+              (it.done ? " checked" : "") + (readonly ? " disabled" : "") + '>' +
+            '<label class="box" for="' + cid + '">' + svgUse("ic-check") + '</label>' +
+            '<label class="lab" for="' + cid + '">' + esc(it.text) +
+              (it.note ? '<small>' + esc(it.note) + '</small>' : "") + '</label>' +
+            (readonly ? "" : '<button type="button" class="del" data-del="' + esc(it.id) + '" aria-label="刪除">×</button>') +
+          '</div>';
+        });
+        html += '</div>';
+      });
+      wrap.innerHTML = html;
+      var done = 0;
+      items.forEach(function(i){ if (i.done) done++; });
+      sub.textContent = items.length + " 項";
+      fill.style.width = (done / items.length * 100) + "%";
+      cnt.textContent = done + " / " + items.length;
+    }
+
+    function normalize(list){
+      return list.map(function(v){
+        return { id:String(v.id), text:String(v.text == null ? "" : v.text),
+                 note:String(v.note == null ? "" : v.note),
+                 group:String(v.group == null ? "其他" : v.group),
+                 done:!!v.done, order:Number(v.order) || 0 };
+      });
+    }
+    function applyRemote(list){
+      items = normalize(list); sortItems();
+      if (JSON.stringify(items) !== lastSig) render();
+    }
+
+    /* --- 本機儲存（沒接任何後端時） --- */
+    function lsLoad(){
+      var raw = readLS(LSKEY);
+      if (raw === null) {
+        return DEFAULTS.map(function(it, i){
+          return { id:uid(), text:it.text, note:it.note || "", group:it.group, done:false, order:(i + 1) * 10 };
+        });
+      }
+      try { return JSON.parse(raw) || []; } catch(e){ return []; }
+    }
+    function lsSave(){ writeLS(LSKEY, JSON.stringify(items)); }
+    var lsApi = {
+      add: function(it){ items.push(it); sortItems(); lsSave(); render(); },
+      toggle: function(id, v){ items.forEach(function(i){ if (i.id === id) i.done = v; }); lsSave(); render(); },
+      del: function(id){ items = items.filter(function(i){ return i.id !== id; }); lsSave(); render(); }
+    };
+    var api = lsApi;
+
+    function fallbackLS(msg, state){
+      api = lsApi; loading = false;
+      items = lsLoad(); sortItems(); render();
+      setSync(state === undefined ? "off" : state, msg);
+    }
+
+    /* --- Google 試算表（Apps Script 網頁應用程式） --- */
+    var SYNC_OK = "已同步到試算表，旅伴也看得到";
+    function sheetCall(body){
+      var url = SHEET_API, opt;
+      if (body){
+        body.sheet = SHEET_TAB;
+        opt = { method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(body) };
+      } else {
+        url += (SHEET_API.indexOf("?") < 0 ? "?" : "&") + "sheet=" + encodeURIComponent(SHEET_TAB);
+        opt = { method:"GET" };
+      }
+      return fetch(url, opt).then(function(r){
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      }).then(function(j){
+        if (!j || !j.ok) throw new Error((j && j.error) || "bad response");
+        return j.items || [];
+      });
+    }
+    var busy = false;
+    function sheetSend(body, optimistic){
+      optimistic(); busy = true;
+      setSync("", "儲存中…");
+      sheetCall(body).then(function(list){
+        busy = false; applyRemote(list); setSync("on", SYNC_OK);
+      })["catch"](function(){
+        busy = false;
+        setSync("off", "沒存成功，重整頁面確認一下");
+      });
+    }
+    var sheetApi = {
+      add: function(it){
+        sheetSend({ action:"add", item:it }, function(){ items.push(it); sortItems(); render(); });
+      },
+      toggle: function(id, v){
+        sheetSend({ action:"toggle", id:id, done:v }, function(){
+          items.forEach(function(i){ if (i.id === id) i.done = v; }); render();
+        });
+      },
+      del: function(id){
+        sheetSend({ action:"delete", id:id }, function(){
+          items = items.filter(function(i){ return i.id !== id; }); render();
+        });
+      }
+    };
+    function startSheet(){
+      api = sheetApi; loading = true; render();
+      setSync("", "連線試算表中…");
+      sheetCall(null).then(function(list){
+        loading = false; applyRemote(list); setSync("on", SYNC_OK);
+        function pull(){
+          if (busy || document.hidden) return;
+          sheetCall(null).then(function(l){ applyRemote(l); setSync("on", SYNC_OK); })["catch"](function(){});
+        }
+        setInterval(pull, 20000);
+        document.addEventListener("visibilitychange", function(){ if (!document.hidden) pull(); });
+      })["catch"](function(){
+        fallbackLS("連不上試算表，先改存這台裝置");
+      });
+    }
+
+    /* --- Claude 共用資料庫（只有 claude.ai 版本有） --- */
+    function useDb(db){
+      var col = db.collection("buy");
+      var timer = setTimeout(function(){ setSync("", "連線比較慢，顯示的可能不是最新的"); }, 10000);
+      function fail(e){
+        if (e && e.code === "invalid_argument"){
+          readonly = true; btn.disabled = true;
+          setSync("off", "你的權限只能看，不能改這份清單"); render();
+        } else {
+          setSync("off", "剛剛那筆沒存成功，再試一次");
+        }
+      }
+      api = {
+        add: function(it){
+          col.doc(it.id).set({ text:it.text, note:it.note, group:it.group, done:false, order:it.order }).catch(fail);
+        },
+        toggle: function(id, v){ col.doc(id).update({ done: v }).catch(fail); },
+        del: function(id){ col.doc(id)["delete"]().catch(fail); }
+      };
+      col.onSnapshot(function(snap){
+        if (!snap.metadata.fromCache){
+          clearTimeout(timer); loading = false;
+          if (!readonly) setSync("on", "已同步，你其他裝置也看得到");
+        }
+        applyRemote(snap.docs.map(function(d){
+          var v = d.data() || {}; v.id = d.id; return v;
+        }));
+      }, function(){
+        clearTimeout(timer); fallbackLS("連不上共用清單，先改存這台裝置");
+      });
+    }
+
+    /* --- 事件 --- */
+    wrap.addEventListener("change", function(e){
+      var el = e.target;
+      if (!el || el.type !== "checkbox") return;
+      api.toggle(el.getAttribute("data-id"), el.checked);
+    });
+    wrap.addEventListener("click", function(e){
+      var b = e.target && e.target.closest ? e.target.closest("[data-del]") : null;
+      if (!b) return;
+      api.del(b.getAttribute("data-del"));
+    });
+    function doAdd(){
+      if (readonly) return;
+      var t = iText.value.trim();
+      if (!t){ iText.focus(); return; }
+      var g = iGrp.value, mx = 0;
+      items.forEach(function(i){ if (i.group === g && (i.order || 0) > mx) mx = i.order || 0; });
+      api.add({ id:uid(), text:t, note:iNote.value.trim(), group:g, done:false, order:mx + 10 });
+      iText.value = ""; iNote.value = ""; iText.focus();
+    }
+    btn.addEventListener("click", doAdd);
+    function onEnter(e){ if (e.key === "Enter"){ e.preventDefault(); doAdd(); } }
+    iText.addEventListener("keydown", onEnter);
+    iNote.addEventListener("keydown", onEnter);
+
+    /* --- 啟動 --- */
+    if (SHEET_API){
+      startSheet();
+    } else if (window.claude && typeof window.claude.use === "function"){
+      items = lsLoad(); sortItems(); render(); setSync("", "連線中…");
+      try {
+        window.claude.use("db").then(function(db){
+          if (db) useDb(db); else fallbackLS("清單存在這台裝置的瀏覽器，換裝置不會同步", "");
+        })["catch"](function(){ fallbackLS("清單存在這台裝置的瀏覽器，換裝置不會同步", ""); });
+      } catch(e){ fallbackLS("清單存在這台裝置的瀏覽器，換裝置不會同步", ""); }
+    } else {
+      fallbackLS("清單存在這台裝置的瀏覽器，換裝置不會同步", "");
+    }
   })();
 
   /* ---------- 待辦清單 ---------- */

@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>仙台藏王滑雪行</title>
+<meta name="claude:search" content="A single-page Chinese-language travel handbook for a 10-day Sendai and Zao Onsen ski trip in January 2027 for two people travelling by public transport. It holds flight details, a day-by-day itinerary, a filterable pocket list of restaurants and sights by area, schematic distribution maps including the Loople Sendai sightseeing bus loop, an editable souvenir shopping checklist with checkboxes, a pre-departure to-do list and the hotel bookings. Styled as a hand-drawn Japanese travel zine in cream, coral and sky blue.">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{color-scheme:light}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>仙台藏王滑雪行</title>
@@ -272,6 +274,24 @@ section{padding-block:34px;scroll-margin-top:calc(60px + env(safe-area-inset-top
 .addbox .wide{margin-top:8px;width:100%}
 .emptybuy{background:var(--cream);border:2px dashed var(--ink);border-radius:var(--r-md);padding:18px;text-align:center;font-size:14px;color:var(--ink-soft)}
 
+/* ---------- 分佈圖 ---------- */
+.mapbox{border:var(--bd);border-radius:var(--r-md);box-shadow:var(--pop);background:#F4F2EC;overflow:hidden}
+.mapbox svg{display:block;width:100%;height:auto}
+.mpin{cursor:pointer}
+.mpin circle{transition:r .15s ease}
+.mpin:hover circle.hd,.mpin:focus-visible circle.hd{r:14}
+.mpin:focus-visible{outline:none}
+.mpin:focus-visible circle.hd{stroke-width:4.5}
+.mapnote{font-size:12px;color:var(--ink-soft);margin:9px 0 0;line-height:1.6}
+.maplg{display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px}
+@media (min-width:620px){ .maplg{grid-template-columns:1fr 1fr} }
+.lgrow{display:flex;align-items:flex-start;gap:9px;text-decoration:none;color:var(--ink);background:var(--paper);border:2.5px solid var(--ink);border-radius:var(--r-sm);padding:8px 11px;box-shadow:var(--pop-sm)}
+.lgn{flex:0 0 auto;width:22px;height:22px;border-radius:50%;border:2.5px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:700}
+.lgn.a{background:var(--coral)} .lgn.b{background:var(--mizu)}
+.lgn.c{background:var(--wakatake)} .lgn.d{background:var(--yamabuki)}
+.lgt{min-width:0;font-size:13.5px;line-height:1.45}
+.lgm{display:block;font-size:12px;color:var(--ink-soft)}
+
 /* ---------- 口袋名單 ---------- */
 .areabar{display:flex;gap:7px;overflow-x:auto;padding-block:2px 12px;scrollbar-width:none;margin-inline:-2px}
 .areabar::-webkit-scrollbar{display:none}
@@ -470,6 +490,7 @@ footer .line{width:70px;height:3px;background:var(--ink);border-radius:999px;mar
       <a href="#top">首頁</a>
       <a href="#flight">航班</a>
       <a href="#plan">行程</a>
+      <a href="#map">地圖</a>
       <a href="#list">名單</a>
       <a href="#buy">伴手禮</a>
       <a href="#todo">待辦</a>
@@ -575,6 +596,21 @@ footer .line{width:70px;height:3px;background:var(--ink);border-radius:999px;mar
       </div>
       <div class="daybar" id="daybar" role="tablist" aria-label="選擇日期"></div>
       <div id="dayPanel"></div>
+    </div>
+  </section>
+
+  <section id="map">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="dot" style="background:#B9DAA5"></span>
+        <h2>分佈圖</h2>
+        <span class="sub" id="mapSub"></span>
+      </div>
+      <p class="sechint">看各區相對位置用的<b>示意圖</b>，不是導航地圖，點的位置是抓大概。圖上的編號對應下面那排清單。點圖上的圓點會跳到名單那一區，點下面的清單會開 Google 地圖。</p>
+      <div class="areabar" id="mapbar"></div>
+      <div class="mapbox" id="mapbox"></div>
+      <p class="mapnote" id="mapnote"></p>
+      <div class="maplg" id="maplg"></div>
     </div>
   </section>
 
@@ -826,8 +862,8 @@ footer .line{width:70px;height:3px;background:var(--ink);border-radius:999px;mar
         warn:"最晚 20:00，點燈回來就超過了 — 一定要先進房再上山。到巴士總站可打 +81-23-694-2121 叫免費接送（9:00–18:00）。"},
       {t:"晚餐", h:"待定", tags:["food"],
         warn:"旅館純住宿不含餐，山上三晚晚餐和三天早餐都要自己解決。"},
-      {t:"18:00", h:"纜車看樹冰點燈", d:"地藏山頂站・往復 ¥4,600", tags:["rope"], must:true,
-        warn:"上行最終 19:45 發。1/4、1/5 沒有點燈，1/3 是這趟唯一的機會。"}
+      {t:"17:00–21:00", h:"纜車看樹冰點燈", d:"蔵王山麓駅⇔地蔵山頂駅 往復・大人 ¥4,600／兒童 ¥2,300", tags:["rope"], must:true,
+        warn:"官方傳單確認：1/3 是開催日，1/4、1/5 不是 — 這趟唯一的機會。運行 17:00–21:00，但上行最終是 19:45 從山麓駅發，不要拖到太晚。山頂約 -10℃ 且晝夜強風，防寒要到位。夜間觀賞範圍只有纜車上和車站內外周邊，不能像白天那樣走進樹冰原。不能帶滑雪板、不能滑雪下山。惡天候或樹冰崩壊會停駛。"}
     ]},
     { n:3, date:"01/04", w:"一", stay:"藏王溫泉", scene:"sc-ski", theme:"t-mizu", title:"滑雪一整天", items:[
       {t:"早餐", h:"待定", tags:["food"]},
@@ -845,7 +881,7 @@ footer .line{width:70px;height:3px;background:var(--ink);border-radius:999px;mar
       {t:"08:00", h:"退房（10:00 前）", d:"先退房再上山，回來只拿行李", tags:["stay"],
         warn:"官網沒寫退房後可不可以寄放行李 — 入住時先問櫃台。不行的話就得拖著行李搭纜車，或先寄巴士總站的置物櫃。"},
       {t:"早餐", h:"待定", tags:["food"]},
-      {t:"08:30", h:"纜車看樹冰．藏王地藏尊", d:"地藏山頂・往復 ¥4,600・首班 8:30", tags:["rope"], must:true,
+      {t:"08:30", h:"纜車看樹冰．藏王地藏尊", d:"往復 ¥4,600・山麓線 8:30 首班、山頂線 8:45", tags:["rope"], must:true,
         warn:"地藏尊就在地藏山頂站出來幾步，冬天整尊雪埋到肩膀只剩頭露出來，白天才看得清楚 — 這是 1/3 晚上看不到的。"},
       {t:"11:00", h:"山交巴士 → 山形站", d:"蔵王温泉バスターミナル 發車・約 40–45 分", tags:["bus"],
         warn:"上車點是「蔵王温泉バスターミナル」。注意不要跑去「山交ハイヤー蔵王営業所」— ハイヤー是計程車行，不是巴士站。實際時刻出發前要再查。"},
@@ -871,15 +907,26 @@ footer .line{width:70px;height:3px;background:var(--ink);border-radius:999px;mar
       {t:"上午", h:"JR 仙石線 → 中野榮站", d:"約 18 分", tags:["train"]},
       {t:"上午", h:"仙台うみの杜水族館", d:"餵企鵝 ¥300，有一小杯魚", tags:["walk"], must:true,
         warn:"餵企鵝每天只有早上一場，先查時間再排動線。車站步行 15 分，或轉ミヤコーバス「仙台うみの杜水族館線」單程 ¥200。"},
-      {t:"下午", h:"三井 Outlet Park 仙台港", tags:["shop"]},
+      {t:"下午", h:"三井 Outlet Park 仙台港", d:"2F 有 mont-bell outlet、Columbia、LOGOS", tags:["shop"]},
+      {t:"傍晚", h:"ワークマンプラス 仙台中野店", d:"從 Outlet 走過去約 700m・宮城野区中野 2-1-23・022-786-7577", tags:["shop"],
+        warn:"暫定。仙台的 Workman 全在郊區，這家是唯一跟行程重疊的，順路逛不用多跑一趟。走回中野榮站的方向順不順，當天用 Google 地圖確認一下。營業時間官方頁沒列，出發前查 workman.co.jp。"},
       {t:"晚餐", h:"Outlet Park 美食街", tags:["food"]}
     ]},
-    { n:8, date:"01/09", w:"六", stay:"三井", scene:"sc-city", theme:"t-waka", title:"朝市．金蛇水神社", items:[
+    { n:8, date:"01/09", w:"六", stay:"三井", scene:"sc-city", theme:"t-waka", title:"朝市．金蛇水．青葉城", items:[
       {t:"早餐", h:"朝日市場", tags:["food"]},
       {t:"上午", h:"金蛇水神社", d:"仙台站 → 岩沼站 → 轉車・共約 30–40 分", tags:["train"],
         warn:"電車＋計程車約 ¥1,350 起（岩沼站 20 分＋計程車 10 分、車資 ¥1,500–1,800）。電車＋岩沼市民巴士約 ¥550 起，但班次 1–2 小時 1 班且只收現金。"},
-      {t:"下午", h:"待定"},
-      {t:"晚餐", h:"待定", tags:["food"]}
+      {t:"13:30", h:"回仙台站、補午餐", d:"金蛇水神社回來之後", tags:["food"]},
+      {t:"14:00", h:"るーぷる仙台 一日券", d:"西口巴士總站 16 號站台・一日券 ¥630・單程 ¥260", tags:["bus"],
+        warn:"暫定。下午三個點都在同一條循環線上，順著坐不用回頭，所以買一日券。冬季班距跟末班車還沒查（loople-sendai.jp），出發前要確認。"},
+      {t:"14:25", h:"仙台城跡（青葉城址）", d:"⑥仙台城跡 下車・車程約 23 分・遺跡免費", tags:["walk"],
+        warn:"暫定。政宗騎馬像跟俯瞰市區的展望台。1 月日落約 16:30，所以先排這裡，晚了就看不到全景。山上風大，外套手套帶著。"},
+      {t:"15:40", h:"大崎八幡宮", d:"⑫大崎八幡宮前 下車・參拜免費", tags:["walk"],
+        warn:"暫定。桃山建築的國寶本殿。有名的どんと祭是 1/14，你們 1/11 就回去了，碰不到。"},
+      {t:"16:35", h:"せんだいメディアテーク", d:"⑭メディアテーク前 下車・免費・開到 22:00", tags:["walk"],
+        warn:"暫定。伊東豊雄的玻璃盒子，天黑了燈亮起來反而好看。看完沿一番町拱廊街往南走約 8 分就到晚餐。"},
+      {t:"晚餐", h:"秋藤 壽喜燒（暫定）", d:"一番町 3-8-20・藏王牛壽喜燒套餐 ¥6,900／晚均 ¥5,000", tags:["food"],
+        warn:"暫定、還沒訂。不定休，先打 022-724-7630 或線上訂。另收席料 ¥330／人。不想吃壽喜燒的話，一番町・國分町那組名單就在旁邊。"}
     ]},
     { n:9, date:"01/10", w:"日", stay:"多美迎", scene:"sc-manga", theme:"t-coral", title:"石之森萬畫館", items:[
       {t:"早餐", h:"待定", tags:["food"]},
@@ -892,10 +939,18 @@ footer .line{width:70px;height:3px;background:var(--ink);border-radius:999px;mar
       {t:"晚餐", h:"待定", tags:["food"]},
       {t:"住宿", h:"多美迎 Dormy Inn", tags:["stay"]}
     ]},
-    { n:10, date:"01/11", w:"一", stay:"返程", scene:"sc-plane", theme:"t-yama", title:"返程", items:[
-      {t:"早餐", h:"待定", tags:["food"]},
-      {t:"上午", h:"待定", d:"回程班機傍晚才飛，上午到中午都能用"},
-      {t:"午餐", h:"待定", tags:["food"]},
+    { n:10, date:"01/11", w:"一", stay:"返程", scene:"sc-plane", theme:"t-yama", title:"瑞鳳殿．返程", items:[
+      {t:"08:30", h:"多美迎退房、行李寄放", tags:["stay"],
+        warn:"暫定。先確認退房後能不能把行李寄放到下午。"},
+      {t:"早餐", h:"飯店或仙台站", tags:["food"]},
+      {t:"09:00", h:"るーぷる → 瑞鳳殿", d:"西口 16 號站台・④瑞鳳殿前 下車徒步 7 分・¥570", tags:["bus"],
+        warn:"暫定。冬季 9:00–16:20、最後入館 16:00，早上去最輕鬆。首班車時刻待查。"},
+      {t:"10:30", h:"仙台市博物館", d:"⑤博物館・国際センター前 下車・¥460・9:00–16:45", tags:["walk"],
+        warn:"暫定。今天是成人之日，週一休館遇假日照開，但官網沒把這天列出來，前一天先打 022-225-3074 確認。伊達政宗的甲冑在這裡。"},
+      {t:"11:40", h:"走地鐵 国際センター站 → 仙台站", d:"徒步約 8 分・東西線 1 站", tags:["train"],
+        warn:"比繼續坐るーぷる繞完整圈快很多（要再坐 50 分以上才回得到仙台站）。趕飛機這天走這條比較穩。"},
+      {t:"午餐", h:"仙台站（エスパル・牛舌通）", d:"吃完直接回飯店拿行李", tags:["food"],
+        warn:"すき焼割烹 かとう 的午餐均價只要 ¥1,300，但今天是國定假日公休，吃不到。"},
       {t:"13:50", h:"回飯店領行李、整理", tags:["stay"]},
       {t:"14:20", h:"仙台站 → 仙台機場", d:"Access 線・約 25 分", tags:["train"]},
       {t:"14:55", h:"仙台機場報到", d:"起飛前 2.5 小時", tags:["plane"], must:true,
@@ -999,6 +1054,8 @@ footer .line{width:70px;height:3px;background:var(--ink);border-radius:999px;mar
       {k:"eat", n:"パンセ Pensée", d:"麵包・仙台站 1F tekute・8:00–20:00", b:[["8 點就開","g"],["尖峰要排隊","m"]],
         note:"鹽奶油麵包和咖哩麵包是招牌。牡蠣咖哩麵包拿過咖哩麵包大賞冠軍，是現點現做、要等約 20 分鐘；牛肉ゴロゴロカレーパン ¥240。8 點開門，很適合拿來解決還空著的早餐"},
       {k:"eat", n:"だし廊 DASHIRO", d:"高湯拉麵・南町通り本店", b:[["只收現金","m"]]},
+      {k:"shop", n:"Tower Records 仙台パルコ店", d:"唱片行・仙台 PARCO 內・10:00–20:30", b:[["樓層待確認","m"]],
+        note:"在仙台 PARCO，但本館還是 PARCO2、幾樓沒查到 — tower.jp 擋住自動查詢，到現場看樓層表或現查官網。營業時間來自第三方資料，以官網為準。PARCO 就在車站旁邊，跟逛百貨的動線可以串起來"},
       {k:"shop", n:"唐吉軻德 ドン・キホーテ 仙台駅西口本店", d:"藥妝雜貨・西口・賣場約 3,000 ㎡", b:[["可退稅","g"],["營業時間要查","m"]],
         note:"藥妝、零食、電器都有，晚上也開。ネイチャーコンク 足部護理液的水蜜桃香版本是唐吉軻德限定"},
       {k:"spot", n:"るーぷる仙台 觀光循環巴士", d:"單程 ¥260・一日券 ¥630・繞一圈約 80 分", b:[["復古造型","g"]],
@@ -1011,7 +1068,11 @@ footer .line{width:70px;height:3px;background:var(--ink);border-radius:999px;mar
       {k:"eat", n:"牛たん 一仙", d:"牛舌・一番町 4-3-3 B1F"},
       {k:"eat", n:"牛たん料理 閣 ブランドーム本店", d:"一番町 3-8-14 B1・廣瀬通站徒步 5 分", b:[["無公休","g"]],
         note:"招牌タンたたき ¥3,200。タン焼定食 4 片 ¥2,500 起。11:30–14:30、17:00–22:30"},
-      {k:"eat", n:"ラーメン海一 国分町", d:"拉麵", b:[["只開週六日一午餐","g"]]}
+      {k:"eat", n:"ラーメン海一 国分町", d:"拉麵", b:[["只開週六日一午餐","g"]]},
+      {k:"eat", n:"すき焼き専門店 秋藤", d:"壽喜燒專門店・藏王牛・一番町 3-8-20 今徳大樓 1F・廣瀬通站徒步 3 分", b:[["壽喜燒備選","y"],["不定休","m"]],
+        note:"三家壽喜燒裡最好排的一家，也最便宜。藏王牛壽喜燒「お食事コース」¥6,900（含稅、只有餐點）；晚餐平均 ¥5,000、午餐平均 ¥1,300，另收席料 ¥330／人。午餐 11:00–13:30（六日・假日到 14:30），晚餐 17:00–22:00（最後入店 21:00）。沒有固定公休日，可網路訂位。年末年始有沒有休官網沒寫，1/2 前後要先打 022-724-7630 問"},
+      {k:"eat", n:"割烹 天ぷら 三太郎", d:"割烹天婦羅・也供應壽喜燒・立町 1-20・勾当台公園／廣瀬通站徒步 8 分", b:[["壽喜燒備選","y"],["12/31–1/5 休","r"],["週一休","r"]],
+        note:"黑毛和牛壽喜燒是單品 150g ¥8,500（沒寫是不是一人份），只在萩座敷半包廂（7–12 人）供應，沒有壽喜燒套餐。晚餐平均 ¥12,000、午餐平均 ¥4,000，三家裡最貴。12/31–1/5 公休＋每週一公休＋每月一個週二公休 → 這趟只剩 1/7–1/10 有機會，1/11 週一不行。要吃一定要先訂（022-262-9678）"}
     ]},
 
     { area:"仙台市區・其他", pin:"a", items:[
@@ -1019,6 +1080,12 @@ footer .line{width:70px;height:3px;background:var(--ink);border-radius:999px;mar
       {k:"eat", n:"鶏が好きだと酒びたい", d:"居酒屋", b:[["條碼點餐、無中文","m"]]},
       {k:"eat", n:"もちだや", d:"拉麵・定食"},
       {k:"eat", n:"とんかつ 牡丹（Botan）", d:"炸豬排・Google 評分 4.7", b:[["週六日 17–19 時段","g"]]},
+      {k:"shop", n:"Workman Colors 仙台荒井店", d:"若林区荒井 3-29-22・地下鐵東西線「荒井」站南 2 出口徒步約 13 分・022-390-7870", b:[["搭地鐵可到","g"],["營業時間待查","m"]],
+        note:"第二選擇。從仙台站搭地鐵最好到的一家（東西線終點，約 13 分，下車再走 13 分）。要專程去的話 1/7 下午最合適，而且可以跟荒井站裡的 3.11 メモリアル交流館 一起。1/8 的仙台中野店還是最順路的，這家是加碼不是取代"},
+      {k:"spot", n:"せんだい3.11メモリアル交流館", d:"荒井字沓形 85-4・<b>就在地下鐵荒井站站體裡</b>・仙台站搭東西線 13 分", b:[["10:00–17:00","g"],["週一休（假日順延）","r"]],
+        note:"震災資料與在地紀錄的展示館，跟 Workman 荒井店同一站，出站就到。休館是週一（遇假日順延）、假日的隔天、年末年始（沒公布確切日期）。1/7（四）去沒問題；1/11 是成人之日的週一，規則上會順延到 1/12，但官網沒寫 1/11 本身開不開。1/24 臨時休館。入館費官網沒標，022-390-9022"},
+      {k:"eat", n:"すき焼割烹 かとう", d:"壽喜燒割烹・仙台牛・上杉 1-14-20・北四番丁站徒步 3 分", b:[["壽喜燒備選","y"],["週日・假日休","r"]],
+        note:"三家裡最正統的老店。壽喜燒套餐 ¥11,800（仙台黑毛和牛ロース）／¥13,500（仙台牛多部位）／¥15,650（含 90 分飲放）。但午餐平均只要 ¥1,300，想吃又不想花大錢就中午去。11:00–14:00（L.O.13:30）、17:00–21:30（最後入店 20:30）。12/31–1/3 年末年始休，再加週日・國定假日休 → 這趟可去的是 1/6、1/8、1/9；1/10 是週日不行。可網路訂位，050-5484-7060"},
       {k:"eat", n:"HEY", d:"甜甜圈・片平 1-1-11・人均 ¥1,000–2,000", b:[["週四公休","r"],["平日也排隊","r"]],
         note:"在地人推的甜甜圈店。招牌是 bake（焦化白巧克力、gâteau chocolat）和 Oreo cream。營業時間沒查到，去之前查一下"},
       {k:"eat", n:"Echoes", d:"早午餐・大町 2-3-12 Blank・地下鐵大町西公園站徒步 1 分", b:[["離車站約 20 分","m"]],
@@ -1031,6 +1098,21 @@ footer .line{width:70px;height:3px;background:var(--ink);border-radius:999px;mar
       {k:"eat", n:"maison cœlacanthe 腔棘魚最中", d:"一番町 2-2-3・仙台站徒步 10 分・平日 11:00–19:00、週末 10:00–19:00", b:[["只休元旦","g"],["常要排隊","r"]],
         note:"招牌是シーラカンスモナカ（腔棘魚最中）— 十勝紅豆配法國 Isigny 奶油和給宏德鹽，鹹甜的。想省事的話エスパル東館 2F 的「カズノリ イケダ アンディヴィデュエル」也有賣（同一位甜點師的另一個品牌，招牌不是 cœlacanthe，別找錯），10:00–21:00、JR 仙台站直結，但只有 6 入裝、數量限定還限購。保存期限各家資料都沒寫，要帶回台灣的話現場問一下。店內也有蛋糕和刨冰。電話 022-748-4061"},
       {k:"eat", n:"Kuon", d:"甜點"}
+    ]},
+
+    { area:"仙台市區・景點（るーぷる沿線）", pin:"b", note:"全部串在「るーぷる仙台」觀光循環巴士上（一日券 ¥630，仙台站西口 16 號站台），單向繞圈不能回頭。順序是 仙台站①→瑞鳳殿④→博物館・国際センター前⑤→仙台城跡⑥→国際センター駅・宮城県美術館前⑩→大崎八幡宮前⑫→メディアテーク前⑭→広瀬通駅⑯→回仙台站。已經排進行程：1/9 下午走後半段（城跡→八幡宮→メディアテーク），1/11 上午走前半段（瑞鳳殿→博物館）。宮城県美術館 還沒排進去，想加的話卡在 1/9 的城跡 跟 八幡宮 中間。", items:[
+      {k:"spot", n:"瑞鳳殿", d:"伊達政宗靈屋・霊屋下 23-2・るーぷる「瑞鳳殿前」下車徒步 7 分", b:[["¥570","m"],["冬季 16:20 關門","r"]],
+        note:"12/1–1/31 是冬季時間 9:00–16:20，最後入館 16:00，比其他季節早 30 分。下午去要抓好時間，別排太後面。開館期間無休（只有 12/31 全館休、1/1 只開本殿）。可刷卡、可用交通 IC。022-262-6250"},
+      {k:"spot", n:"仙台市博物館", d:"仙台城三之丸跡・青葉区川内 26・るーぷる「博物館・国際センター前」", b:[["¥460","m"],["週一休・假日照開","g"]],
+        note:"9:00–16:45，最後入館 16:15。休館是週一（遇假日開館）、假日的隔天、12/28–1/4 — 這趟三個都避開了，1/9（六）跟 1/11（一・成人之日）都開。伊達政宗的甲冑在這裡，走到仙台城跡 10 分鐘"},
+      {k:"spot", n:"仙台城跡（青葉城址）", d:"青葉区川内 1・仙台站西口 16 號站台搭るーぷる約 23 分", b:[["遺跡免費","g"],["資料展示館另收費","m"]],
+        note:"政宗騎馬像跟俯瞰市區的展望台在這，城跡本身不用錢。青葉城資料展示館有 CG 影片跟 VR 可以租，但官方頁沒寫時間和票價，到現場看。地鐵東西線「国際センター」站走上去要 20 分上坡，冬天建議直接搭るーぷる"},
+      {k:"spot", n:"宮城県美術館", d:"青葉区川内元支倉 34-1・るーぷる「国際センター駅・宮城県美術館前」或「二高・宮城県美術館前」", b:[["¥350","m"],["1/6 前休館","r"]],
+        note:"9:30–17:00，售票到 16:30。12/26–1/6 維修＋年末年始休館，1/7 之後才開，所以 1/9 可以、1/11 照官網規則（週一遇假日順延到隔天平日）也開，但官網沒把這兩天列進表裡，在意就先打 022-221-2111。所藏品展大學生以下免費"},
+      {k:"spot", n:"大崎八幡宮", d:"國寶社殿・るーぷる「大崎八幡宮前」", b:[["參拜免費","g"]],
+        note:"桃山建築的國寶本殿，在るーぷる路線最西邊那一段。有名的どんと祭（松焚祭）是 1/14，你們 1/11 就回台灣了，碰不到"},
+      {k:"spot", n:"せんだいメディアテーク", d:"伊東豊雄建築・春日町 2-1・勾当台公園站 2 號出口徒步 6 分", b:[["免費","g"],["9:00–22:00","g"]],
+        note:"玻璃盒子裡立 13 根管狀柱的那棟，建築迷必看，進去不用錢，開到晚上 10 點。年末年始 12/29–1/3 休、每月第 4 個週四保養（1 月是 1/21），這趟都避開。資料來自彙整網站，出發前用 smt.jp 再確認"}
     ]},
 
     { area:"仙台朝市", pin:"b", note:"1/9 早餐排這裡。", items:[
@@ -1046,6 +1128,8 @@ footer .line{width:70px;height:3px;background:var(--ink);border-radius:999px;mar
     { area:"藏王溫泉（1/3–1/6）", pin:"c", items:[
       {k:"eat", n:"三五郎小屋（forest inn SANGORO）", d:"雪場食堂・蔵王温泉中央高原・10:00–16:00・人均 ¥2,000–3,000", b:[["座位少","r"],["不接受訂位","m"],["可刷卡","g"]],
         note:"滑雪場上的木屋餐廳，咖哩、披薩、丼飯、漢堡排都有，招牌是麵包碗裝的蛤蜊巧達湯。有網友說位置在中央第二纜椅上車處後方、不太好找。假日 11:00 前到比較保險。同時也是住宿「forest inn SANGORO」。不滑雪能不能走到沒查到，電話 023-694-9330"},
+      {k:"spot", n:"蔵王ロープウェイ 樹冰纜車", d:"山麓駅⇔地蔵山頂駅 往復 ¥4,600／兒童 ¥2,300・TEL 023-694-9518（8:30–17:00）", b:[["點燈票線上買","g"],["白天只能現場買","m"]],
+        note:"白天：山麓線 8:30–17:00、山頂線 8:45–16:45，到地藏山頂的往復上行最終 16:00。中途的樹氷高原駅往復 ¥2,300。點燈票從官網「らくらくWEB予約」導到 asoview 買（搜 蔵王ロープウェイ 樹氷観賞），線上買完到蔵王山麓駅的自動兌換機換票，買了不能退（停駛除外）。白天一般往復官網沒有線上商品，現場窗口買。20 人以上團體有折扣要預約"},
       {k:"spot", n:"藏王地藏尊", d:"地藏山頂站出來幾步・免費", b:[["白天才看得清","g"]],
         note:"冬天雪埋到肩膀，只剩頭和肩露在外面。1/6 早上搭纜車上去順便看"},
       {k:"spot", n:"下湯共同浴場", d:"溫泉街・6:00–22:30・年中無休", b:[["住 HAMMOND 免費","g"],["什麼都不提供","r"]],
@@ -1077,7 +1161,11 @@ footer .line{width:70px;height:3px;background:var(--ink);border-radius:999px;mar
 
     { area:"石巻・仙台港", pin:"d", items:[
       {k:"eat", n:"藤や食堂", d:"石巻炒麵・1/10 午餐可以用"},
-      {k:"eat", n:"Outlet Park 美食街", d:"三井 Outlet Park 仙台港・1/8 晚餐"}
+      {k:"eat", n:"Outlet Park 美食街", d:"三井 Outlet Park 仙台港・1/8 晚餐"},
+      {k:"shop", n:"ワークマンプラス 仙台中野店", d:"宮城野区中野 2-1-23・離三井 Outlet 約 700m・022-786-7577", b:[["1/8 順路","g"],["營業時間待查","m"]],
+        note:"仙台周邊的 Workman 全是郊區路邊店，市區沒有。這家是唯一跟現有行程重疊的 — 1/8 本來就在 Outlet，走過去 10 分鐘左右，已經排進當天傍晚。Plus 是面向一般消費者的賣場版本，比純作業服店好逛。營業時間第三方網站只寫「請看官網」，出發前查 workman.co.jp"},
+      {k:"shop", n:"三井 Outlet 戶外品牌區", d:"2F・mont-bell／Columbia／LOGOS／Nike／adidas／Under Armour／ASICS／New Balance", b:[["1/8 已排","g"]],
+        note:"1/8 的 Outlet 2 樓本來就有 mont-bell outlet、Columbia、LOGOS 這幾家，跟 Workman 在同一區，可以一起逛完"}
     ]},
 
     { area:"要空半天・目前沒排", pin:"a", note:"知道一下，想加再跟我說。", items:[
@@ -1155,7 +1243,254 @@ footer .line{width:70px;height:3px;background:var(--ink);border-radius:999px;mar
       render();
     });
 
+    window.szOpenArea = function(i){
+      filter = i;
+      Array.prototype.forEach.call(bar.children, function(el){
+        el.setAttribute("aria-pressed", Number(el.getAttribute("data-a")) === filter ? "true" : "false");
+      });
+      open = {};
+      render();
+      var sec = document.getElementById("list");
+      if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+
     render();
+  })();
+
+  /* ---------- 分佈圖 ---------- */
+  (function(){
+    var box = document.getElementById("mapbox"),
+        bar = document.getElementById("mapbar"),
+        lg  = document.getElementById("maplg"),
+        nt  = document.getElementById("mapnote"),
+        sub = document.getElementById("mapSub");
+    if (!box) return;
+
+    function gi(prefix){
+      for (var i = 0; i < PLACES.length; i++) if (PLACES[i].area.indexOf(prefix) === 0) return i;
+      return -1;
+    }
+    function gn(prefix){ var i = gi(prefix); return i < 0 ? 0 : PLACES[i].items.length; }
+
+    function proj(b, W){
+      var k = Math.cos((b.lat[0] + b.lat[1]) / 2 * Math.PI / 180);
+      var dx = (b.lon[1] - b.lon[0]) * k, dy = b.lat[1] - b.lat[0];
+      var H = Math.round(W * dy / dx);
+      function p(lat, lon){
+        return [ (lon - b.lon[0]) * k / dx * W, (b.lat[1] - lat) / dy * H ];
+      }
+      p.W = W; p.H = H;
+      return p;
+    }
+    function d(p, pts, close){
+      var s = pts.map(function(c, i){
+        var q = p(c[0], c[1]);
+        return (i ? "L" : "M") + q[0].toFixed(1) + " " + q[1].toFixed(1);
+      }).join(" ");
+      return s + (close ? " Z" : "");
+    }
+    function esc(t){ return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+    var COL = { a:"#F2A497", b:"#A8D3E6", c:"#B9DAA5", d:"#F6D27A" };
+
+    var MAPS = {
+      wide: {
+        label: "廣域",
+        name: "宮城・山形廣域",
+        note: "線是實際會搭的交通：往西是仙山線到山形、再轉巴士上藏王；往東沿海是仙石線到仙台港跟石巻；往南是機場線。虛線是巴士。藏王溫泉在山形縣那一側，不是從仙台直接上去的。",
+        bounds: { lat:[38.06, 38.50], lon:[140.30, 141.42] },
+        sea: [[38.50,141.42],[38.46,141.40],[38.43,141.35],[38.41,141.22],[38.38,141.10],[38.355,141.065],[38.32,141.06],[38.30,141.045],[38.28,141.02],[38.26,141.005],[38.22,140.985],[38.17,140.965],[38.12,140.945],[38.06,140.930],[38.06,141.42]],
+        lines: [
+          { c:"#6FA8C8", pts:[[38.2601,140.8822],[38.3100,140.6600],[38.2900,140.5400],[38.2486,140.3301]] },
+          { c:"#6FA8C8", pts:[[38.2601,140.8822],[38.3180,141.0200],[38.3680,141.0580],[38.4348,141.3030]] },
+          { c:"#6FA8C8", pts:[[38.2601,140.8822],[38.2940,140.9960],[38.2767,141.0032],[38.2735,141.0120]] },
+          { c:"#6FA8C8", pts:[[38.2601,140.8822],[38.1700,140.8900],[38.1397,140.9170]] },
+          { c:"#D9A066", dash:"8 6", pts:[[38.2601,140.8822],[38.2400,140.7700],[38.2190,140.6830],[38.2330,140.6030]] },
+          { c:"#D9A066", dash:"8 6", pts:[[38.2486,140.3301],[38.2050,140.3550],[38.1601,140.3966]] }
+        ],
+        pins: [
+          { n:"仙台市中心", lat:38.2601, lon:140.8822, c:"a", m:"基地・站前／一番町／朝市（點開市區圖）", go:"city", at:"middle", dy:-46 },
+          { n:"仙台空港", lat:38.1397, lon:140.9170, c:"d", m:"1/2 進・1/11 出・電車 25 分", at:"start", dx:15 },
+          { n:"三井 Outlet 仙台港", lat:38.2735, lon:141.0120, c:"d", m:"1/8・中野栄站 25 分", g:"石巻・仙台港", at:"start", dx:14, dy:18 },
+          { n:"石巻（萬畫館）", lat:38.4348, lon:141.3030, c:"d", m:"1/10・仙石東北線 60 分", g:"石巻・仙台港", at:"end", dx:-14 },
+          { n:"松島", lat:38.3680, lon:141.0580, c:"a", m:"沒排・40 分", g:"要空半天", at:"end", dx:-14, dy:-8 },
+          { n:"秋保溫泉", lat:38.2190, lon:140.6830, c:"c", m:"1/6–1/7 住・巴士 50 分", g:"秋保", at:"middle", dy:26 },
+          { n:"山形駅", lat:38.2486, lon:140.3301, c:"b", m:"1/6 午餐・仙山線 75 分", g:"山形站", at:"start", dx:14, dy:-32 },
+          { n:"藏王溫泉", lat:38.1601, lon:140.3966, c:"c", m:"1/3–1/6 住・山形站巴士 37 分", g:"藏王溫泉", at:"start", dx:14, dy:14 }
+        ],
+        marks: [ [38.47,141.26,"太平洋"], [38.36,140.42,"山形縣"], [38.46,140.90,"宮城縣"] ]
+      },
+      sight: {
+        label: "市區景點",
+        name: "仙台市區景點",
+        note: "綠線是「るーぷる仙台」觀光循環巴士的<b>搭車順序</b>（不是實際走的路，而且只能單向繞圈），一日券 ¥630、仙台站西口 16 號站台上車。灰線是地下鐵，水藍是広瀬川。<b>1/11 上午走 ①→②→③</b>（瑞鳳殿、博物館，之後走地鐵回站）；<b>1/9 下午走 ①→④→⑥→⑦</b>（城跡、大崎八幡宮、メディアテーク，收在一番町吃晚餐）。⑤宮城県美術館 還沒排。",
+        bounds: { lat:[38.2415, 38.2790], lon:[140.8380, 140.9040] },
+        river: [[38.2790,140.8470],[38.2745,140.8520],[38.2700,140.8558],[38.2655,140.8572],[38.2605,140.8606],[38.2558,140.8598],[38.2516,140.8642],[38.2478,140.8706],[38.2440,140.8762]],
+        lines: [
+          { c:"#C3BBB8", w:4, pts:[[38.2790,140.8695],[38.2729,140.8703],[38.2683,140.8720],[38.2639,140.8766],[38.2601,140.8822],[38.2521,140.8800],[38.2440,140.8793]] },
+          { c:"#C3BBB8", w:4, pts:[[38.2522,140.8418],[38.2572,140.8537],[38.2617,140.8600],[38.2614,140.8676],[38.2602,140.8742],[38.2601,140.8822],[38.2592,140.8900],[38.2576,140.9040]] },
+          { c:"#7FA86B", w:3.8, pts:[[38.2601,140.8818],[38.2472,140.8640],[38.2583,140.8582],[38.2527,140.8562],[38.2655,140.8577],[38.2719,140.8428],[38.2660,140.8690],[38.2601,140.8818]] }
+        ],
+        pins: [
+          { n:"仙台站 西口 16 號", lat:38.2601, lon:140.8818, c:"b", m:"るーぷる 起點", g:"仙台站", hc:true, at:"start", dx:15, dy:-4 },
+          { n:"瑞鳳殿", lat:38.2472, lon:140.8640, c:"a", m:"¥570・冬季只開到 16:20", g:"仙台市區・景點", hc:true, at:"start", dx:15, dy:-2 },
+          { n:"仙台市博物館", lat:38.2583, lon:140.8582, c:"a", m:"¥460・週一休（假日開）", g:"仙台市區・景點", hc:true, at:"end", dx:-15, dy:-6 },
+          { n:"仙台城跡", lat:38.2527, lon:140.8562, c:"a", m:"政宗騎馬像・免費", g:"仙台市區・景點", hc:true, at:"end", dx:-15, dy:20 },
+          { n:"宮城県美術館", lat:38.2655, lon:140.8577, c:"a", m:"¥350・1/6 前休館", g:"仙台市區・景點", hc:true, at:"end", dx:-15, dy:-18 },
+          { n:"大崎八幡宮", lat:38.2719, lon:140.8428, c:"a", m:"國寶社殿・免費", g:"仙台市區・景點", hc:true, at:"start", dx:15, dy:-6 },
+          { n:"メディアテーク", lat:38.2660, lon:140.8690, c:"a", m:"建築・免費・開到 22:00", g:"仙台市區・景點", hc:true, at:"start", dx:15, dy:-22 }
+        ],
+        marks: [ [38.2448,140.8520,"広瀬川"], [38.2762,140.8745,"地下鐵南北線"] ]
+      },
+      city: {
+        label: "站前・一番町",
+        name: "仙台站前・一番町",
+        note: "灰線是地下鐵（南北線直的、東西線橫的），米色粗帶是一番町拱廊街・中央通・定禅寺通，水藍是広瀬川。「仙台市區・其他」那一組散在市區各處，沒有畫上去。",
+        bounds: { lat:[38.2540, 38.2760], lon:[140.8600, 140.9040] },
+        river: [[38.2760,140.8640],[38.2710,140.8618],[38.2660,140.8605],[38.2620,140.8612],[38.2585,140.8632],[38.2558,140.8668],[38.2540,140.8700]],
+        lines: [
+          { c:"#C9C0BC", w:5, pts:[[38.2760,140.8862],[38.2700,140.8845],[38.2601,140.8822],[38.2540,140.8816]] },
+          { c:"#ADA5A2", w:5, pts:[[38.2760,140.8695],[38.2729,140.8703],[38.2683,140.8720],[38.2639,140.8766],[38.2601,140.8822],[38.2540,140.8808]] },
+          { c:"#ADA5A2", w:5, pts:[[38.2616,140.8600],[38.2614,140.8676],[38.2602,140.8742],[38.2601,140.8822],[38.2592,140.8900],[38.2578,140.8990],[38.2570,140.9040]] },
+          { c:"#E8DCC2", w:8, pts:[[38.2585,140.8742],[38.2628,140.8728],[38.2668,140.8716]] },
+          { c:"#E8DCC2", w:8, pts:[[38.2607,140.8812],[38.2604,140.8770],[38.2603,140.8742]] },
+          { c:"#E8DCC2", w:8, pts:[[38.2666,140.8672],[38.2664,140.8768]] }
+        ],
+        stops: [
+          [38.2729,140.8703,"北四番丁"], [38.2683,140.8720,"勾当台公園"], [38.2639,140.8766,"広瀬通"],
+          [38.2614,140.8676,"大町西公園"], [38.2602,140.8742,"青葉通一番町"], [38.2592,140.8900,"宮城野通"]
+        ],
+        pins: [
+          { n:"仙台站・站內外", lat:38.2601, lon:140.8822, c:"b", m:"エスパル・牛舌通", g:"仙台站", at:"start", dx:16, dy:4 },
+          { n:"仙台朝市", lat:38.2593, lon:140.8764, c:"b", m:"1/9 早餐", g:"仙台朝市", at:"middle", dy:30 },
+          { n:"一番町・國分町", lat:38.2648, lon:140.8716, c:"a", m:"拱廊街・壽喜燒 2 家", g:"一番町", at:"end", dx:-16 },
+          { n:"AER 展望台", lat:38.2612, lon:140.8798, c:"a", m:"31F 免費・1/7 晚上可選", at:"start", dx:16, dy:-34 },
+          { n:"榴岡天満宮", lat:38.2591, lon:140.8995, c:"a", m:"1/10 早上（暫定）", at:"end", dx:-16, dy:30 }
+        ],
+        marks: [ [38.2672,140.8690,"定禅寺通"], [38.2583,140.8642,"広瀬川"] ],
+        offs: {
+          x: 372, y: 40, w: 250,
+          title: "圖外（都在西邊）",
+          rows: ["← 大崎八幡宮　西北 2.5km・沒排", "← 仙台城跡・瑞鳳殿　西南 2km・沒排", "← 八木山動物公園・天文台　西南"]
+        }
+      }
+    };
+
+    var cur = "wide";
+
+    function svgFor(key, W, compact){
+      var M = MAPS[key], p = proj(M.bounds, W);
+      var o = '<svg viewBox="0 0 ' + p.W + ' ' + p.H + '" role="img" aria-label="' + esc(M.name) + '示意圖">';
+      o += '<rect x="0" y="0" width="' + p.W + '" height="' + p.H + '" fill="#F4F2EC"/>';
+      if (M.sea) o += '<path d="' + d(p, M.sea, true) + '" fill="#D8EAF4"/>';
+      if (M.river) o += '<path d="' + d(p, M.river) + '" fill="none" stroke="#BFDDEC" stroke-width="' + (compact ? 4 : 6) + '" stroke-linecap="round" stroke-linejoin="round"/>';
+      (M.lines || []).forEach(function(l){
+        var lw = (l.w || 3.4) * (compact ? 0.72 : 1);
+        o += '<path d="' + d(p, l.pts) + '" fill="none" stroke="' + l.c + '" stroke-width="' + lw.toFixed(1) + '"'
+          + (l.dash ? ' stroke-dasharray="' + l.dash + '"' : "")
+          + ' stroke-linecap="round" stroke-linejoin="round"/>';
+      });
+      if (M.offs && !compact){
+        var f = M.offs, fh = 26 + f.rows.length * 19, fx = Math.min(f.x, p.W - f.w - 12);
+        o += '<rect x="' + fx + '" y="' + f.y + '" width="' + f.w + '" height="' + fh + '" rx="12" fill="#FFFCF6" stroke="#BDB5B2" stroke-width="2"/>';
+        o += '<text x="' + (fx + 13) + '" y="' + (f.y + 19) + '" font-size="12.5" font-weight="700" fill="#7D7472">' + esc(f.title) + '</text>';
+        f.rows.forEach(function(r, ri){
+          o += '<text x="' + (fx + 13) + '" y="' + (f.y + 38 + ri * 19) + '" font-size="12.5" fill="#7D7472">' + esc(r) + '</text>';
+        });
+      }
+      (M.marks || []).forEach(function(m){
+        var q = p(m[0], m[1]);
+        o += '<text x="' + q[0] + '" y="' + q[1] + '" text-anchor="middle" font-size="' + (compact ? 11 : 14) + '" fill="#9AA6AE" letter-spacing="1.5" style="paint-order:stroke;stroke:#F4F2EC;stroke-width:4;stroke-linejoin:round">' + esc(m[2]) + '</text>';
+      });
+      (M.stops || []).forEach(function(st){
+        var q = p(st[0], st[1]);
+        o += '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="' + (compact ? 3 : 4) + '" fill="#FFFCF6" stroke="#8C8482" stroke-width="2"/>';
+        if (!compact) o += '<text x="' + q[0] + '" y="' + (q[1] - 9) + '" text-anchor="middle" font-size="11.5" fill="#7D7472" style="paint-order:stroke;stroke:#F4F2EC;stroke-width:4;stroke-linejoin:round">' + esc(st[2]) + '</text>';
+      });
+      (M.pins || []).forEach(function(pin, i){
+        var q = p(pin.lat, pin.lon), r = compact ? 12.5 : 11;
+        o += '<g class="mpin" data-i="' + i + '" tabindex="0" role="button" aria-label="' + esc((i + 1) + "　" + pin.n + "　" + (pin.m || "")) + '">';
+        o += '<circle class="hd" cx="' + q[0] + '" cy="' + q[1] + '" r="' + r + '" fill="' + COL[pin.c] + '" stroke="#3E3A39" stroke-width="2.8"/>';
+        o += '<text x="' + q[0] + '" y="' + (q[1] + 4.3) + '" text-anchor="middle" font-size="' + (compact ? 13 : 11.5) + '" font-weight="700" fill="#3E3A39">' + (i + 1) + '</text>';
+        if (!compact){
+          var at = pin.at || "start",
+              dx = pin.dx || (at === "start" ? 14 : at === "end" ? -14 : 0),
+              dy = pin.dy || 0,
+              tx = q[0] + dx, ty = q[1] + dy + 5;
+          o += '<text x="' + tx + '" y="' + ty + '" text-anchor="' + at + '" font-size="16" font-weight="700" fill="#3E3A39" style="paint-order:stroke;stroke:#F4F2EC;stroke-width:6;stroke-linejoin:round">' + esc(pin.n) + '</text>';
+          if (pin.m) o += '<text x="' + tx + '" y="' + (ty + 16) + '" text-anchor="' + at + '" font-size="12.5" fill="#7D7472" style="paint-order:stroke;stroke:#F4F2EC;stroke-width:5;stroke-linejoin:round">' + esc(pin.m) + '</text>';
+        }
+        o += '</g>';
+      });
+      o += '</svg>';
+      return o;
+    }
+
+    function legendFor(key){
+      return MAPS[key].pins.map(function(pin, i){
+        var n = (pin.g && !pin.hc) ? gn(pin.g) : 0;
+        var meta = [pin.m || "", n ? "名單 " + n + " 筆" : ""].filter(Boolean).join("・");
+        return '<a class="lgrow" href="https://www.google.com/maps/search/?api=1&amp;query=' + encodeURIComponent(pin.q || pin.n) + '" target="_blank" rel="noopener">'
+          + '<span class="lgn ' + pin.c + '">' + (i + 1) + '</span>'
+          + '<span class="lgt"><b>' + esc(pin.n) + '</b>' + (meta ? '<span class="lgm">' + esc(meta) + '</span>' : "") + '</span></a>';
+      }).join("");
+    }
+
+    function draw(){
+      var M = MAPS[cur];
+      var W = Math.max(300, Math.min(840, Math.round(box.clientWidth || 640)));
+      var compact = W < 600;
+      box.innerHTML = svgFor(cur, W, compact);
+      nt.innerHTML = M.note
+        + (compact && M.offs
+            ? '<br><b>' + esc(M.offs.title) + '：</b>'
+              + M.offs.rows.map(function(r){ return esc(r.replace(/^←\s*/, "")); }).join("；")
+            : "");
+      lg.innerHTML = legendFor(cur);
+      sub.textContent = M.label;
+      Array.prototype.forEach.call(bar.children, function(el){
+        el.setAttribute("aria-pressed", el.getAttribute("data-m") === cur ? "true" : "false");
+      });
+    }
+
+    function act(i){
+      var pin = MAPS[cur].pins[i];
+      if (!pin) return;
+      if (pin.go) { cur = pin.go; draw(); return; }
+      if (pin.g) {
+        var k = gi(pin.g);
+        if (k >= 0 && window.szOpenArea) { window.szOpenArea(k); return; }
+      }
+      window.open("https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(pin.q || pin.n), "_blank", "noopener");
+    }
+
+    bar.innerHTML = Object.keys(MAPS).map(function(k){
+      return '<button class="areachip" type="button" data-m="' + k + '" aria-pressed="false">' + esc(MAPS[k].label) + '</button>';
+    }).join("");
+
+    bar.addEventListener("click", function(e){
+      var b = e.target.closest ? e.target.closest("[data-m]") : null;
+      if (!b) return;
+      cur = b.getAttribute("data-m");
+      draw();
+    });
+    box.addEventListener("click", function(e){
+      var g = e.target.closest ? e.target.closest(".mpin") : null;
+      if (g) act(Number(g.getAttribute("data-i")));
+    });
+    box.addEventListener("keydown", function(e){
+      if (e.key !== "Enter" && e.key !== " ") return;
+      var g = e.target.closest ? e.target.closest(".mpin") : null;
+      if (g) { e.preventDefault(); act(Number(g.getAttribute("data-i"))); }
+    });
+
+    var rt;
+    window.addEventListener("resize", function(){
+      clearTimeout(rt);
+      rt = setTimeout(draw, 160);
+    });
+
+    draw();
   })();
 
   /* ---------- 伴手禮・待買 ---------- */
@@ -1477,10 +1812,11 @@ footer .line{width:70px;height:3px;background:var(--ink);border-radius:999px;mar
   var TODO = [
     { title:"要訂", pin:"a", items:[
       { id:"bus-go",    t:"仙台 → 藏王 高速巴士", s:"1/3 10:00 班次・已訂" },
-      { id:"rope-night",t:"樹冰點燈纜車票（1/3）", s:"往復 ¥4,600・官網 WEB 預約" },
+      { id:"rope-night",t:"樹冰點燈纜車票（1/3）", s:"¥4,600・官網導到 asoview 線上買・山麓駅自動兌換機取票・不可退" },
       { id:"lift-2day", t:"纜車2日券（1/4–1/5）", s:"WAmazing・NT$2,780 起・起始日選 1/4" },
-      { id:"rope-day",  t:"白天纜車票（1/6）", s:"往復 ¥4,600・接近日期再訂" },
+      { id:"rope-day",  t:"白天纜車票（1/6）", s:"¥4,600・官網沒有線上商品，現場窗口買" },
       { id:"r-seri",    t:"いな穂 訂位（1/7 20:30）", s:"已訂・Klook SQE089108・記得存日文報到 PDF" },
+      { id:"r-akifuji", t:"秋藤 壽喜燒 訂位（1/9 晚）", s:"暫定・022-724-7630 或官網線上訂・不定休要先問" },
       { id:"h-wash",    t:"仙台華盛頓（1/2）", s:"1 晚" },
       { id:"h-zao",     t:"藏王溫泉旅館（1/3–1/5）", s:"3 晚・只帶過夜包上山" },
       { id:"h-kai",     t:"界 秋保（1/6）", s:"1 晚・Check-in 只到 18:00" },
@@ -1491,12 +1827,15 @@ footer .line{width:70px;height:3px;background:var(--ink);border-radius:999px;mar
     { title:"行前查", pin:"b", items:[
       { id:"c-yamako",  t:"藏王溫泉 → 山形站 山交巴士時刻", s:"1/6 要對 11:00 那班" },
       { id:"c-senzan",  t:"山形站 仙山線班距", s:"1/6 轉乘仙台" },
-      { id:"c-light",   t:"2026-27 樹冰點燈日期", s:"確認 1/3 確實有開" },
+      { id:"c-light",   t:"樹冰點燈日期（已確認）", s:"官方傳單：1/3 有、1/4 和 1/5 沒有" },
       { id:"c-zaobus",  t:"2026-27 仙台⇄藏王巴士時刻", s:"印件上的是上一季的" },
       { id:"c-penguin", t:"水族館餵企鵝時間", s:"¥300・每天只有早上一場" },
       { id:"c-manga",   t:"石ノ森萬畫館 整修休館期間", s:"1/10 的重點" },
       { id:"c-kanahebi",t:"金蛇水神社 岩沼市民巴士時刻", s:"1–2 小時 1 班・只收現金" },
-      { id:"c-kai",     t:"界秋保官網「路線バス案内」站牌位置", s:"1/6 下車點" }
+      { id:"c-kai",     t:"界秋保官網「路線バス案内」站牌位置", s:"1/6 下車點" },
+      { id:"c-loople",  t:"るーぷる仙台 冬季班距與首／末班車", s:"loople-sendai.jp・1/9 下午跟 1/11 上午都靠它，1/11 要趕首班車" },
+      { id:"c-jan11",   t:"1/11 成人之日 各館開不開", s:"宮城県美術館 022-221-2111・仙台市博物館 022-225-3074" },
+      { id:"c-workman", t:"ワークマンプラス 仙台中野店 營業時間", s:"1/8 傍晚要去・workman.co.jp 或 022-786-7577・第三方網站都沒列" }
     ]}
   ];
 
